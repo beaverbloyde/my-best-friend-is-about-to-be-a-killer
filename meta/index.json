@@ -1,7 +1,7 @@
 {
   "novelWriter.meta": {
     "version": "0x260102f0",
-    "timestamp": "2026-10-19 00:56:46"
+    "timestamp": "2026-10-23 18:50:13"
   },
   "novelWriter.tagsIndex": {},
   "novelWriter.itemIndex": {
@@ -23,7 +23,7 @@
         "meta": {"level": "H2", "title": "Chapter 1.2: The Man on the News", "line": 1, "tag": "", "counts": [6850, 1146, 34]}
       },
       "document": {
-        "footnotes": ["frn5j", "fd1vc"]
+        "footnotes": ["fd1vc", "frn5j"]
       }
     },
     "9768d4a80e03f": {
@@ -42,7 +42,7 @@
         "meta": {"level": "H2", "title": "Chapter 1.3: The Charred Body", "line": 1, "tag": "", "counts": [8633, 1512, 50]}
       },
       "document": {
-        "footnotes": ["fd6c9", "fg5hd", "fvtrp"]
+        "footnotes": ["fg5hd", "fvtrp", "fd6c9"]
       }
     },
     "9d0d0bb96c432": {
@@ -50,7 +50,7 @@
         "meta": {"level": "H2", "title": "Chapter 1.4: Spark into the Flame", "line": 1, "tag": "", "counts": [12491, 2125, 58]}
       },
       "document": {
-        "footnotes": ["f9vcz", "fmzbs", "fhj2d", "f6m5z", "fdktc", "fdzq1", "fdw5v", "f6fc1", "fhmlh", "f8ls9", "f7f8c"]
+        "footnotes": ["fdw5v", "fmzbs", "f8ls9", "fhj2d", "f6fc1", "fdzq1", "fhmlh", "fdktc", "f9vcz", "f7f8c", "f6m5z"]
       }
     },
     "2096ffad5f12a": {
@@ -58,7 +58,7 @@
         "meta": {"level": "H2", "title": "Chapter 1.5: Prime Suspect", "line": 1, "tag": "", "counts": [10623, 1806, 63]}
       },
       "document": {
-        "footnotes": ["fjhf9", "fhgc1", "fr6dv"]
+        "footnotes": ["fhgc1", "fjhf9", "fr6dv"]
       }
     },
     "f78b1c18cc9f0": {
@@ -69,6 +69,11 @@
     "f20e8c9c1a276": {
       "T0001": {
         "meta": {"level": "H2", "title": "Chapter 1.7: Disappearance", "line": 1, "tag": "", "counts": [12186, 2160, 89]}
+      }
+    },
+    "046bd7b1eb132": {
+      "T0001": {
+        "meta": {"level": "H2", "title": "Chapter 1.8: Hangover", "line": 1, "tag": "", "counts": [6074, 1079, 40]}
       }
     }
   }

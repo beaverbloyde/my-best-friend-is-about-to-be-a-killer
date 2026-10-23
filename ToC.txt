@@ -3,7 +3,7 @@ Table of Contents
 =================
 
 File Name                  Class      Layout    Document Label
----------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------
 content/9f1ea3b46fcb3.nwd  NOVEL      DOCUMENT  Title Page
 content/9768d4a80e03f.nwd  NOVEL      DOCUMENT  Preface
 content/27601e10419ce.nwd  NOVEL      DOCUMENT  Chapter 1.1: Crime in the Future
@@ -12,4 +12,5 @@ content/1bd7b006c55ac.nwd  NOVEL      DOCUMENT  Chapter 1.3: The Charred Body
 content/9d0d0bb96c432.nwd  NOVEL      DOCUMENT  Chapter 1.4: Spark into the Flame
 content/2096ffad5f12a.nwd  NOVEL      DOCUMENT  Chapter 1.5: Prime Suspect
 content/f78b1c18cc9f0.nwd  NOVEL      DOCUMENT  Chapter 1.6: Bootstrap
-content/f20e8c9c1a276.nwd  NOVEL      DOCUMENT  Chapter 1.7: Disappearance
+content/f20e8c9c1a276.nwd  NOVEL      DOCUMENT  Chapter 1.7: Fake It Until You Make It
+content/046bd7b1eb132.nwd  NOVEL      DOCUMENT  Chapter 1.8: Hangover
