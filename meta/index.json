@@ -1,7 +1,7 @@
 {
   "novelWriter.meta": {
     "version": "0x260102f0",
-    "timestamp": "2026-10-23 19:07:13"
+    "timestamp": "2026-11-26 21:09:09"
   },
   "novelWriter.tagsIndex": {},
   "novelWriter.itemIndex": {
@@ -15,7 +15,7 @@
         "meta": {"level": "H2", "title": "Chapter 1.1: Crime in the Future", "line": 1, "tag": "", "counts": [6491, 1110, 35]}
       },
       "document": {
-        "footnotes": ["fll77", "fzt7s", "fbl9j"]
+        "footnotes": ["fzt7s", "fbl9j", "fll77"]
       }
     },
     "8e0179d6fe5e5": {
@@ -23,7 +23,7 @@
         "meta": {"level": "H2", "title": "Chapter 1.2: The Man on the News", "line": 1, "tag": "", "counts": [6850, 1146, 34]}
       },
       "document": {
-        "footnotes": ["fd1vc", "frn5j"]
+        "footnotes": ["frn5j", "fd1vc"]
       }
     },
     "9768d4a80e03f": {
@@ -42,7 +42,7 @@
         "meta": {"level": "H2", "title": "Chapter 1.3: The Charred Body", "line": 1, "tag": "", "counts": [8633, 1512, 50]}
       },
       "document": {
-        "footnotes": ["fg5hd", "fvtrp", "fd6c9"]
+        "footnotes": ["fg5hd", "fd6c9", "fvtrp"]
       }
     },
     "9d0d0bb96c432": {
@@ -50,7 +50,7 @@
         "meta": {"level": "H2", "title": "Chapter 1.4: Spark into the Flame", "line": 1, "tag": "", "counts": [12491, 2125, 58]}
       },
       "document": {
-        "footnotes": ["fdw5v", "fmzbs", "f8ls9", "fhj2d", "f6fc1", "fdzq1", "fhmlh", "fdktc", "f9vcz", "f7f8c", "f6m5z"]
+        "footnotes": ["f9vcz", "fdzq1", "fmzbs", "fhmlh", "fdktc", "fdw5v", "f8ls9", "f6fc1", "fhj2d", "f7f8c", "f6m5z"]
       }
     },
     "2096ffad5f12a": {
@@ -74,6 +74,14 @@
     "046bd7b1eb132": {
       "T0001": {
         "meta": {"level": "H2", "title": "Chapter 1.8: Hangover", "line": 1, "tag": "", "counts": [6074, 1079, 40]}
+      }
+    },
+    "ed67a73d7eb04": {
+      "T0001": {
+        "meta": {"level": "H2", "title": "Chapter 1.9: I\u2019m Worried", "line": 1, "tag": "", "counts": [12451, 2242, 109]}
+      },
+      "document": {
+        "footnotes": ["fqp0v"]
       }
     }
   }
