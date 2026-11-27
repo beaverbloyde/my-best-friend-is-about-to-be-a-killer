@@ -1,7 +1,7 @@
 {
   "novelWriter.meta": {
     "version": "0x260102f0",
-    "timestamp": "2026-11-26 21:09:09"
+    "timestamp": "2026-11-26 23:39:20"
   },
   "novelWriter.tagsIndex": {},
   "novelWriter.itemIndex": {
@@ -68,7 +68,7 @@
     },
     "f20e8c9c1a276": {
       "T0001": {
-        "meta": {"level": "H2", "title": "Chapter 1.7: Disappearance", "line": 1, "tag": "", "counts": [12186, 2160, 89]}
+        "meta": {"level": "H2", "title": "Chapter 1.7: Fake It Until You Make It", "line": 1, "tag": "", "counts": [12186, 2160, 89]}
       }
     },
     "046bd7b1eb132": {
@@ -78,7 +78,7 @@
     },
     "ed67a73d7eb04": {
       "T0001": {
-        "meta": {"level": "H2", "title": "Chapter 1.9: I\u2019m Worried", "line": 1, "tag": "", "counts": [12451, 2242, 109]}
+        "meta": {"level": "H2", "title": "Chapter 1.9: Outside Variable", "line": 1, "tag": "", "counts": [13695, 2490, 142]}
       },
       "document": {
         "footnotes": ["fqp0v"]
