@@ -30,9 +30,35 @@
         <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: var(--text-primary);"><path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/></svg>
     </button>
 
+    <!-- Auto-advance / auto-scroll indicator -->
+    <div id="auto-indicator" class="hidden" title="Auto mode active">
+        <span class="auto-dot"></span>
+        <span class="auto-label">AUTO</span>
+    </div>
+
+    <!-- Visual Novel Chapter Navigation (flanks the text box) -->
+    <button id="vn-prev-chapter" class="vn-chapter-nav vn-prev hidden" title="Previous Chapter (Ctrl + Left)">
+        <span class="vn-chapter-arrow">&#8592;</span>
+        <span class="vn-chapter-hint">Ctrl + &#8592;</span>
+    </button>
+    <button id="vn-next-chapter" class="vn-chapter-nav vn-next hidden" title="Next Chapter (Ctrl + Right)">
+        <span class="vn-chapter-arrow">&#8594;</span>
+        <span class="vn-chapter-hint">Ctrl + &#8594;</span>
+    </button>
+
+    <!-- Visual Novel Exit Button (Floating) -->
+    <button id="vn-exit-btn" class="icon-btn float-btn hidden" title="Exit Visual Novel Mode (Esc)">
+        <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: var(--text-primary);"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </button>
+
     <!-- Zen Shortcuts Button (Floating) -->
     <button id="zen-shortcuts-btn" class="icon-btn float-btn hidden" title="Keyboard Shortcuts (? or /)">
         <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: var(--text-primary);"><path d="M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 4h-2v-2h2v2zm0-3h-2V8h2v2z"/></svg>
+    </button>
+
+    <!-- Zen / VN Settings Button (Floating) -->
+    <button id="zen-settings-btn" class="icon-btn float-btn hidden" title="Reader Settings (S)">
+        <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: var(--text-primary);"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
     </button>
 
     <!-- Zen Search Button (Floating) -->
@@ -279,6 +305,106 @@
                 </div>
             </section>
 
+            <!-- Auto-Scroll (Normal + Zen) -->
+            <section class="settings-section">
+                <div class="setting-row">
+                    <h4>Auto-Scroll <span style="font-family: var(--font-mono); font-size: 10px; color: var(--text-tertiary); letter-spacing: 0.5px;">NORMAL / ZEN</span></h4>
+                    <label class="switch-container">
+                        <input type="checkbox" id="auto-scroll-toggle">
+                        <span class="switch-slider"></span>
+                    </label>
+                </div>
+                <p class="section-desc">Scrolls the page hands-free. Press <kbd style="font-family: inherit; background: var(--bg-tertiary); padding: 2px 5px; border-radius: 4px; border: 1px solid var(--border-color); font-size: 11px;">A</kbd> or interact to pause.</p>
+                <div id="auto-scroll-options" style="display: none;">
+                    <div class="setting-item" style="margin-top: 10px;">
+                        <div class="slider-header">
+                            <label for="auto-scroll-speed-slider">Seconds Per Screen</label>
+                            <span id="auto-scroll-speed-val">20s</span>
+                        </div>
+                        <input type="range" id="auto-scroll-speed-slider" min="5" max="60" step="1" value="20">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Visual Novel Mode -->
+            <section class="settings-section">
+                <div class="setting-row">
+                    <h4>Visual Novel Mode</h4>
+                    <label class="switch-container">
+                        <input type="checkbox" id="vn-mode-toggle">
+                        <span class="switch-slider"></span>
+                    </label>
+                </div>
+                <p class="section-desc">One paragraph at a time. Click right half or press <kbd style="font-family: inherit; background: var(--bg-tertiary); padding: 2px 5px; border-radius: 4px; border: 1px solid var(--border-color); font-size: 11px;">→</kbd> to advance; left half or <kbd style="font-family: inherit; background: var(--bg-tertiary); padding: 2px 5px; border-radius: 4px; border: 1px solid var(--border-color); font-size: 11px;">←</kbd> to go back. <kbd style="font-family: inherit; background: var(--bg-tertiary); padding: 2px 5px; border-radius: 4px; border: 1px solid var(--border-color); font-size: 11px;">Ctrl</kbd> + <kbd style="font-family: inherit; background: var(--bg-tertiary); padding: 2px 5px; border-radius: 4px; border: 1px solid var(--border-color); font-size: 11px;">←/→</kbd> changes chapter. Mutually exclusive with Zen Focus Mode.</p>
+                <div id="vn-options-container" style="display: none;">
+                    <div class="setting-item" style="margin-top: 10px;">
+                        <div class="slider-header">
+                            <label for="vn-type-speed-slider">Typewriter Speed</label>
+                            <span id="vn-type-speed-val">12ms</span>
+                        </div>
+                        <input type="range" id="vn-type-speed-slider" min="0" max="60" step="2" value="12">
+                    </div>
+                    <div class="setting-item" style="margin-top: 10px;">
+                        <div class="slider-header">
+                            <label for="vn-bloom-duration-slider">Ink Bloom Duration</label>
+                            <span id="vn-bloom-duration-val">0.35s</span>
+                        </div>
+                        <input type="range" id="vn-bloom-duration-slider" min="0.10" max="1.20" step="0.05" value="0.35">
+                    </div>
+                    <div class="setting-item" style="margin-top: 10px;">
+                        <div class="slider-header">
+                            <label for="vn-font-size-slider">VN Font Size</label>
+                            <span id="vn-font-size-val">22px</span>
+                        </div>
+                        <input type="range" id="vn-font-size-slider" min="14" max="34" step="1" value="22">
+                    </div>
+                    <div class="setting-row" style="margin-top: 12px;">
+                        <label for="vn-step-sfx-toggle" style="font-family: var(--font-outfit); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-secondary); font-size: 13px;">VN Paragraph Step SFX</label>
+                        <label class="switch-container">
+                            <input type="checkbox" id="vn-step-sfx-toggle" checked>
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-row" style="margin-top: 14px;">
+                        <label for="vn-auto-toggle" style="font-family: var(--font-outfit); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-secondary); font-size: 13px;">Auto-Advance (A)</label>
+                        <label class="switch-container">
+                            <input type="checkbox" id="vn-auto-toggle">
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+                    <div id="vn-auto-options" style="display: none;">
+                        <div class="setting-item" style="margin-top: 10px;">
+                            <div class="slider-header">
+                                <label for="vn-auto-wpm-slider">Reading Speed</label>
+                                <span id="vn-auto-wpm-val">200 wpm</span>
+                            </div>
+                            <input type="range" id="vn-auto-wpm-slider" min="80" max="400" step="10" value="200">
+                        </div>
+                        <div class="setting-item" style="margin-top: 10px;">
+                            <div class="slider-header">
+                                <label for="vn-auto-base-slider">Base Pause</label>
+                                <span id="vn-auto-base-val">0.8s</span>
+                            </div>
+                            <input type="range" id="vn-auto-base-slider" min="0" max="3" step="0.1" value="0.8">
+                        </div>
+                        <div class="setting-row" style="margin-top: 10px;">
+                            <label for="vn-auto-scale-toggle" style="font-family: var(--font-outfit); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-secondary); font-size: 13px;">Scale With Paragraph Length</label>
+                            <label class="switch-container">
+                                <input type="checkbox" id="vn-auto-scale-toggle" checked>
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="setting-row" style="margin-top: 10px;">
+                        <label for="vn-type-sfx-toggle" style="font-family: var(--font-outfit); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-secondary); font-size: 13px;">VN Typewriter SFX</label>
+                        <label class="switch-container">
+                            <input type="checkbox" id="vn-type-sfx-toggle" checked>
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
             <!-- Electro-Cellulose E-Paper Pigment Bloom Transition -->
             <section class="settings-section">
                 <div class="setting-row">
@@ -483,6 +609,18 @@
                         <span>Previous / Next Paragraph</span>
                     </div>
                     <div class="shortcut-row">
+                        <span class="shortcut-keys"><kbd>V</kbd></span>
+                        <span>Toggle Visual Novel Mode</span>
+                    </div>
+                    <div class="shortcut-row">
+                        <span class="shortcut-keys"><kbd>S</kbd></span>
+                        <span>Open / Close Settings</span>
+                    </div>
+                    <div class="shortcut-row">
+                        <span class="shortcut-keys"><kbd>F</kbd></span>
+                        <span>Open / Close Footnotes in Paragraph</span>
+                    </div>
+                    <div class="shortcut-row">
                         <span class="shortcut-keys"><kbd>[</kbd></span>
                         <span>Toggle Sidebar</span>
                     </div>
@@ -503,7 +641,15 @@
                     </div>
                     <div class="shortcut-row">
                         <span class="shortcut-keys"><kbd>Esc</kbd></span>
-                        <span>Exit Zen / Close Drawers</span>
+                        <span>Exit Zen / VN / Close Drawers</span>
+                    </div>
+                    <div class="shortcut-row">
+                        <span class="shortcut-keys"><kbd>Ctrl</kbd> + <kbd>←</kbd> / <kbd>→</kbd></span>
+                        <span>Previous / Next Chapter (in VN Mode)</span>
+                    </div>
+                    <div class="shortcut-row">
+                        <span class="shortcut-keys"><kbd>←</kbd> / <kbd>→</kbd></span>
+                        <span>Previous / Next Paragraph (in VN Mode)</span>
                     </div>
                     <div class="shortcut-row">
                         <span class="shortcut-keys"><kbd>M</kbd></span>

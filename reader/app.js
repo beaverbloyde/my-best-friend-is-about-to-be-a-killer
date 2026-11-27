@@ -19,6 +19,245 @@
     let totalNovelWords = '0';
     let activeDocPath = '';
     let focusedParagraphIndex = -1;
+
+    // 2b. Visual Novel Mode engine
+    const VnMode = {
+        active: false,
+        index: 0,
+        blocks: [],
+        layer: null,
+        prepared: new Map(),
+        typing: false,
+        transitioning: false,
+        suppressScrollSync: false,
+        startAtTitle: false,
+        loadedPath: null,
+        typeTimer: null,
+        blipTimer: null,
+        isActive() { return this.active; },
+        selector() {
+            return '#document-body p, #document-body h1, #document-body h2, #document-body h3, #document-body h4, #document-body h5, #document-body h6, #document-body .scene-divider';
+        },
+        // The footnotes block is hidden in VN mode; its inner <p> tags must not
+        // count as story paragraphs or the stepper runs off the end into them.
+        collect() {
+            return Array.from(document.querySelectorAll(this.selector()))
+                .filter(el => !el.closest('.footnotes-section'));
+        },
+        storageKey() { return 'chronos_vn_index_' + activeDocPath; },
+        // Progress is shared across modes: one index per document, written by both
+        // the VN stepper and the normal/Zen scroll handler.
+        progressKey() { return 'chronos_para_index_' + activeDocPath; },
+        rememberProgress(i) {
+            try { localStorage.setItem(this.progressKey(), String(i)); } catch (e) {}
+        },
+        recallProgress() {
+            const v = parseInt(localStorage.getItem(this.progressKey()) || '-1', 10);
+            return Number.isNaN(v) ? -1 : v;
+        },
+        // Index of the block nearest the reading line — used when entering VN from
+        // normal/Zen mode so the reader lands where they left off.
+        // Index of the block the reader is actually looking at: the one whose box
+        // covers the reading line. Nearest-centre was off by one whenever the
+        // current paragraph's centre sat above the line.
+        readingLine() { return window.innerHeight * 0.4; },
+        indexAtReadingLine() {
+            const blocks = this.collect();
+            if (!blocks.length) return 0;
+            const target = this.readingLine();
+            for (let i = 0; i < blocks.length; i++) {
+                const r = blocks[i].getBoundingClientRect();
+                if (r.height === 0 && r.width === 0) continue;
+                if (r.top <= target && r.bottom >= target) return i;
+            }
+            // Line falls in a gap (between blocks): fall back to nearest centre.
+            let best = 0, bestDist = Infinity;
+            blocks.forEach((b, i) => {
+                const r = b.getBoundingClientRect();
+                if (r.height === 0 && r.width === 0) return;
+                const d = Math.abs((r.top + r.height / 2) - target);
+                if (d < bestDist) { bestDist = d; best = i; }
+            });
+            return best;
+        },
+        typeStepMs() { return Number(settings.vnTypeSpeed) || 0; },
+        stepSfxOn() { return settings.vnStepSfx !== false; },
+        typeSfxOn() { return settings.vnTypeSfx !== false; },
+        bloomSec() { return Number(settings.vnBloomDuration) || 0; },
+
+        // Wrap every character of a block in a span so it can bloom in sequence.
+        prepare(el) {
+            if (this.prepared.has(el)) return;
+            this.prepared.set(el, el.innerHTML);
+            const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+            const nodes = [];
+            while (walker.nextNode()) nodes.push(walker.currentNode);
+            let idx = 0;
+            nodes.forEach(node => {
+                const text = node.nodeValue;
+                if (!text) return;
+                const frag = document.createDocumentFragment();
+                for (const ch of text) {
+                    const span = document.createElement('span');
+                    span.className = 'vn-ch';
+                    span.style.setProperty('--i', idx++);
+                    span.textContent = ch;
+                    frag.appendChild(span);
+                }
+                node.parentNode.replaceChild(frag, node);
+            });
+            el.style.setProperty('--vn-chars', String(idx));
+        },
+
+        restore() {
+            // Restores the exact HTML captured by prepare(); content is same-origin project text, not user input.
+            this.prepared.forEach((html, el) => { el.innerHTML = html; });
+            this.prepared.clear();
+        },
+
+        finishTyping() {
+            if (this.typeTimer) { clearTimeout(this.typeTimer); this.typeTimer = null; }
+            if (this.blipTimer) { clearTimeout(this.blipTimer); this.blipTimer = null; }
+            this.blocks.forEach(b => b.classList.remove('vn-typing'));
+            this.typing = false;
+        },
+
+        init() {
+            this.transitioning = true;
+            this.restore();
+            this.blocks = this.collect();
+            // A chapter opened while VN is active always begins at its title; the
+            // cross-mode bookmark only applies when toggling modes in place.
+            if (this.startAtTitle) {
+                this.startAtTitle = false;
+                this.index = 0;
+                this.rememberProgress(0);
+            } else {
+                const saved = this.recallProgress();
+                const start = saved >= 0 ? saved : this.indexAtReadingLine();
+                this.index = Math.max(0, Math.min(this.blocks.length - 1, start));
+            }
+            this.active = true;
+            document.body.classList.add('vn-mode');
+            document.body.classList.remove('zen-mode');
+            if (!this.layer) {
+                // No full-screen overlay: a transparent layer would swallow clicks on
+                // the exit button and footnote superscripts. Listen on the wrapper instead.
+                this.layer = document.getElementById('document-wrapper');
+                this.layer?.addEventListener('click', (e) => this.onLayerClick(e));
+            }
+            document.getElementById('vn-exit-btn')?.classList.remove('hidden');
+            document.getElementById('zen-settings-btn')?.classList.remove('hidden');
+            document.getElementById('zen-shortcuts-btn')?.classList.remove('hidden');
+            document.getElementById('zen-search-btn')?.classList.remove('hidden');
+            this.show(this.index, true);
+        },
+
+        destroy() {
+            this.finishTyping();
+            this.transitioning = true;
+            this.active = false;
+            // Position is restored by the caller (setZenMode / setVnMode) through
+            // scrollBlockToReadingLine. Doing it here as well caused two competing
+            // rAF scrolls, which is what made the paragraph drift upward.
+            document.body.classList.remove('vn-mode');
+            document.getElementById('vn-exit-btn')?.classList.add('hidden');
+            document.getElementById('vn-prev-chapter')?.classList.add('hidden');
+            document.getElementById('vn-next-chapter')?.classList.add('hidden');
+            if (!settings.zenEnabled) {
+                document.getElementById('zen-settings-btn')?.classList.add('hidden');
+                document.getElementById('zen-shortcuts-btn')?.classList.add('hidden');
+                document.getElementById('zen-search-btn')?.classList.add('hidden');
+            }
+            this.blocks.forEach(b => b.classList.remove('vn-hidden'));
+            this.restore();
+            this.blocks = [];
+            this.index = 0;
+            setTimeout(() => { this.transitioning = false; }, 120);
+        },
+
+        show(i, immediate = false) {
+            if (!this.blocks.length) return;
+            this.finishTyping();
+            this.index = Math.max(0, Math.min(this.blocks.length - 1, i));
+            this.blocks.forEach((b, idx) => b.classList.toggle('vn-hidden', idx !== this.index));
+            localStorage.setItem(this.storageKey(), String(this.index));
+            this.rememberProgress(this.index);
+            this.updateChapterNav();
+
+            const el = this.blocks[this.index];
+            if (el) {
+                this.prepare(el);
+                el.scrollIntoView({ block: 'center', behavior: immediate ? 'auto' : 'smooth' });
+                const step = this.typeStepMs();
+                const bloom = this.bloomSec();
+                if (!immediate && step > 0 && bloom > 0) {
+                    el.classList.remove('vn-typing');
+                    void el.offsetWidth;
+                    el.style.setProperty('--vn-type-step', String(step));
+                    el.style.setProperty('--vn-bloom-duration', `${bloom}s`);
+                    el.classList.add('vn-typing');
+                    this.typing = true;
+                    const chars = Number(el.style.getPropertyValue('--vn-chars')) || 0;
+                    if (this.typeSfxOn() && window.sfx && step > 0) {
+                        const blipEvery = Math.max(2, Math.round(28 / Math.max(step, 1) * 3));
+                        let played = 0;
+                        const blip = () => {
+                            if (!this.typing) return;
+                            window.sfx.playVnType();
+                            played += blipEvery;
+                            if (played < chars) this.blipTimer = setTimeout(blip, blipEvery * step);
+                        };
+                        this.blipTimer = setTimeout(blip, step * 2);
+                    }
+                    this.typeTimer = setTimeout(() => {
+                        el.classList.remove('vn-typing');
+                        this.typing = false;
+                        this.typeTimer = null;
+                        this.blipTimer = null;
+                    }, chars * step + bloom * 1000 + 60);
+                }
+            }
+            // In VN mode the reader never scrolls to 75%, so mark the chapter read on the last block
+            if (this.index >= this.blocks.length - 1) markChapterAsRead(activeDocPath);
+        },
+        // Chapter arrows are hidden at the ends and never wrap to an empty block.
+        updateChapterNav() {
+            const prevBtn = document.getElementById('vn-prev-chapter');
+            const nextBtn = document.getElementById('vn-next-chapter');
+            const prevChapter = document.getElementById('prev-chapter-btn');
+            const nextChapter = document.getElementById('next-chapter-btn');
+            // Arrows appear ONLY at the boundaries: prev on the first paragraph,
+            // next on the last. They are the chapter exit, not a paragraph stepper.
+            const atStart = this.index <= 0;
+            const atEnd = this.index >= this.blocks.length - 1;
+            if (prevBtn) {
+                const hidden = !atStart || !prevChapter || prevChapter.disabled;
+                prevBtn.classList.toggle('hidden', hidden);
+            }
+            if (nextBtn) {
+                const hidden = !atEnd || !nextChapter || nextChapter.disabled;
+                nextBtn.classList.toggle('hidden', hidden);
+            }
+        },
+        next() { if (this.typing) { this.finishTyping(); return; } this.stepSfx(1); this.show(this.index + 1); },
+        stepSfx(dir) { if (this.stepSfxOn() && window.sfx) window.sfx.playVnStep(dir); },
+        prev() { if (this.typing) { this.finishTyping(); return; } this.stepSfx(-1); this.show(this.index - 1); },
+        onLayerClick(e) {
+            // Never advance when the reader is interacting with a footnote or other control.
+            const interactive = e.target.closest('.footnote-ref, .footnote-back, button, a, input, select, textarea, #footnote-tooltip, #vn-exit-btn');
+            if (interactive) return;
+            if (!this.active) return;
+            // Character spans sit on top of footnote superscripts, so hit-test the rects too.
+            const onFootnote = Array.from(document.querySelectorAll('.footnote-ref')).some(ref => {
+                const r = ref.getBoundingClientRect();
+                return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+            });
+            if (onFootnote) return;
+            const mid = window.innerWidth / 2;
+            if (e.clientX >= mid) this.next(); else this.prev();
+        }
+    };
     let focusedResultIndex = -1;
     let chapterMetadata = {
         povs: new Set(),
@@ -394,7 +633,19 @@
         displaySpeed: parseInt(localStorage.getItem('reader-display-speed') || '2', 10),
         zenEnabled: localStorage.getItem('reader-zen-enabled') === 'true',
         spotlightEnabled: localStorage.getItem('reader-spotlight-enabled') === 'true',
-        spotlightSize: parseInt(localStorage.getItem('reader-spotlight-size')) || 3
+        spotlightSize: parseInt(localStorage.getItem('reader-spotlight-size')) || 3,
+        vnEnabled: localStorage.getItem('reader-vn-enabled') === 'true',
+        vnTypeSpeed: parseInt(localStorage.getItem('reader-vn-type-speed') || '12', 10),
+        vnBloomDuration: parseFloat(localStorage.getItem('reader-vn-bloom-duration') || '0.35'),
+        vnFontSize: parseInt(localStorage.getItem('reader-vn-font-size') || '22', 10),
+        vnStepSfx: localStorage.getItem('reader-vn-step-sfx') !== 'false',
+        vnTypeSfx: localStorage.getItem('reader-vn-type-sfx') !== 'false',
+        autoScrollEnabled: localStorage.getItem('reader-auto-scroll-enabled') === 'true',
+        autoScrollSpeed: parseFloat(localStorage.getItem('reader-auto-scroll-speed') || '20'),
+        vnAutoEnabled: localStorage.getItem('reader-vn-auto-enabled') === 'true',
+        vnAutoWpm: parseInt(localStorage.getItem('reader-vn-auto-wpm') || '200', 10),
+        vnAutoBase: parseFloat(localStorage.getItem('reader-vn-auto-base') || '0.8'),
+        vnAutoScale: localStorage.getItem('reader-vn-auto-scale') !== 'false'
     };
 
 
@@ -478,19 +729,79 @@
         const spotlightToggle = document.getElementById('spotlight-toggle');
         if (spotlightToggle) spotlightToggle.checked = settings.spotlightEnabled;
 
+        // Visual Novel Mode is mutually exclusive with Zen Mode
+        const vnToggle = document.getElementById('vn-mode-toggle');
+        if (vnToggle) vnToggle.checked = settings.vnEnabled;
+        const vnTypeSlider = document.getElementById('vn-type-speed-slider');
+        if (vnTypeSlider) vnTypeSlider.value = settings.vnTypeSpeed;
+        const vnTypeVal = document.getElementById('vn-type-speed-val');
+        if (vnTypeVal) vnTypeVal.innerText = `${settings.vnTypeSpeed}ms`;
+        const vnBloomSlider = document.getElementById('vn-bloom-duration-slider');
+        if (vnBloomSlider) vnBloomSlider.value = settings.vnBloomDuration;
+        const vnBloomVal = document.getElementById('vn-bloom-duration-val');
+        if (vnBloomVal) vnBloomVal.innerText = `${Number(settings.vnBloomDuration).toFixed(2)}s`;
+        const vnOptionsContainer = document.getElementById('vn-options-container');
+        if (vnOptionsContainer) vnOptionsContainer.style.display = settings.vnEnabled ? 'block' : 'none';
+        document.documentElement.style.setProperty('--vn-font-size', `${settings.vnFontSize}px`);
+        const vnFontSlider = document.getElementById('vn-font-size-slider');
+        if (vnFontSlider) vnFontSlider.value = settings.vnFontSize;
+        const vnFontVal = document.getElementById('vn-font-size-val');
+        if (vnFontVal) vnFontVal.innerText = `${settings.vnFontSize}px`;
+        const vnStepSfxToggle = document.getElementById('vn-step-sfx-toggle');
+        if (vnStepSfxToggle) vnStepSfxToggle.checked = settings.vnStepSfx;
+        const vnTypeSfxToggle = document.getElementById('vn-type-sfx-toggle');
+        if (vnTypeSfxToggle) vnTypeSfxToggle.checked = settings.vnTypeSfx;
+        const vnAutoToggle = document.getElementById('vn-auto-toggle');
+        if (vnAutoToggle) vnAutoToggle.checked = settings.vnAutoEnabled;
+        const vnAutoOptions = document.getElementById('vn-auto-options');
+        if (vnAutoOptions) vnAutoOptions.style.display = settings.vnAutoEnabled ? 'block' : 'none';
+        const vnAutoWpmSlider = document.getElementById('vn-auto-wpm-slider');
+        if (vnAutoWpmSlider) vnAutoWpmSlider.value = settings.vnAutoWpm;
+        const vnAutoWpmVal = document.getElementById('vn-auto-wpm-val');
+        if (vnAutoWpmVal) vnAutoWpmVal.innerText = `${settings.vnAutoWpm} wpm`;
+        const vnAutoBaseSlider = document.getElementById('vn-auto-base-slider');
+        if (vnAutoBaseSlider) vnAutoBaseSlider.value = settings.vnAutoBase;
+        const vnAutoBaseVal = document.getElementById('vn-auto-base-val');
+        if (vnAutoBaseVal) vnAutoBaseVal.innerText = `${Number(settings.vnAutoBase).toFixed(1)}s`;
+        const vnAutoScaleToggle = document.getElementById('vn-auto-scale-toggle');
+        if (vnAutoScaleToggle) vnAutoScaleToggle.checked = settings.vnAutoScale;
+        const autoScrollToggle = document.getElementById('auto-scroll-toggle');
+        if (autoScrollToggle) autoScrollToggle.checked = settings.autoScrollEnabled;
+        const autoScrollOptions = document.getElementById('auto-scroll-options');
+        if (autoScrollOptions) autoScrollOptions.style.display = settings.autoScrollEnabled ? 'block' : 'none';
+        const autoScrollSlider = document.getElementById('auto-scroll-speed-slider');
+        if (autoScrollSlider) autoScrollSlider.value = settings.autoScrollSpeed;
+        const autoScrollVal = document.getElementById('auto-scroll-speed-val');
+        if (autoScrollVal) autoScrollVal.innerText = `${settings.autoScrollSpeed}s`;
+        if (settings.vnEnabled && settings.zenEnabled) {
+            settings.zenEnabled = false;
+            localStorage.setItem('reader-zen-enabled', 'false');
+            if (zenToggle) zenToggle.checked = false;
+        }
+        document.body.classList.toggle('vn-mode', settings.vnEnabled);
+        updateAutoIndicator();
+        if (settings.vnEnabled) {
+            document.body.classList.remove('zen-mode');
+        }
+
         // Apply Zen Mode class to body and display exit button
         if (settings.zenEnabled) {
             document.body.classList.add('zen-mode');
             document.getElementById('zen-exit-btn')?.classList.remove('hidden');
             document.getElementById('zen-shortcuts-btn')?.classList.remove('hidden');
             document.getElementById('zen-search-btn')?.classList.remove('hidden');
+            document.getElementById('zen-settings-btn')?.classList.remove('hidden');
             const spotlightRow = document.getElementById('spotlight-row');
             if (spotlightRow) spotlightRow.style.display = 'flex';
         } else {
             document.body.classList.remove('zen-mode');
             document.getElementById('zen-exit-btn')?.classList.add('hidden');
-            document.getElementById('zen-shortcuts-btn')?.classList.add('hidden');
-            document.getElementById('zen-search-btn')?.classList.add('hidden');
+            if (!settings.vnEnabled) {
+                // VN mode keeps its own shortcuts/search/settings buttons visible.
+                document.getElementById('zen-shortcuts-btn')?.classList.add('hidden');
+                document.getElementById('zen-search-btn')?.classList.add('hidden');
+                document.getElementById('zen-settings-btn')?.classList.add('hidden');
+            }
             const spotlightRow = document.getElementById('spotlight-row');
             if (spotlightRow) spotlightRow.style.display = 'none';
         }
@@ -610,6 +921,18 @@
         localStorage.setItem('reader-zen-enabled', settings.zenEnabled);
         localStorage.setItem('reader-spotlight-enabled', settings.spotlightEnabled);
         localStorage.setItem('reader-spotlight-size', settings.spotlightSize);
+        localStorage.setItem('reader-vn-enabled', settings.vnEnabled);
+        localStorage.setItem('reader-vn-type-speed', settings.vnTypeSpeed);
+        localStorage.setItem('reader-vn-bloom-duration', settings.vnBloomDuration);
+        localStorage.setItem('reader-vn-font-size', settings.vnFontSize);
+        localStorage.setItem('reader-vn-step-sfx', settings.vnStepSfx);
+        localStorage.setItem('reader-vn-type-sfx', settings.vnTypeSfx);
+        localStorage.setItem('reader-auto-scroll-enabled', settings.autoScrollEnabled);
+        localStorage.setItem('reader-auto-scroll-speed', settings.autoScrollSpeed);
+        localStorage.setItem('reader-vn-auto-enabled', settings.vnAutoEnabled);
+        localStorage.setItem('reader-vn-auto-wpm', settings.vnAutoWpm);
+        localStorage.setItem('reader-vn-auto-base', settings.vnAutoBase);
+        localStorage.setItem('reader-vn-auto-scale', settings.vnAutoScale);
     }
 
     function switchSidebarTab(tabName) {
@@ -989,7 +1312,7 @@
         const reader = {
             bookmark: {
                 path: localStorage.getItem('chronos_bookmark_path') || null,
-                ratio: parseFloat(localStorage.getItem('chronos_bookmark_ratio') || '0')
+                paragraphIndex: VnMode.recallProgress()
             },
             settings: {
                 theme: localStorage.getItem('reader-theme') || 'soviet-amber',
@@ -1002,12 +1325,22 @@
                 highlightMode: localStorage.getItem('reader-highlight-mode') || 'text-only',
                 epaperTransition: localStorage.getItem('reader-epaper-transition') !== 'false',
                 epaperDuration: parseFloat(localStorage.getItem('reader-epaper-duration') || '0.50'),
+                vnEnabled: localStorage.getItem('reader-vn-enabled') === 'true',
+                vnTypeSpeed: parseInt(localStorage.getItem('reader-vn-type-speed') || '12', 10),
+                vnBloomDuration: parseFloat(localStorage.getItem('reader-vn-bloom-duration') || '0.35'),
                 displayProfile: localStorage.getItem('reader-display-profile') || 'clean',
                 displayIntensity: parseInt(localStorage.getItem('reader-display-intensity') || '65', 10),
                 displaySpeed: parseInt(localStorage.getItem('reader-display-speed') || '2', 10),
                 zenEnabled: localStorage.getItem('reader-zen-enabled') === 'true',
                 spotlightEnabled: localStorage.getItem('reader-spotlight-enabled') === 'true',
-                spotlightSize: parseInt(localStorage.getItem('reader-spotlight-size') || '3', 10)
+                spotlightSize: parseInt(localStorage.getItem('reader-spotlight-size') || '3', 10),
+                vnEnabled: localStorage.getItem('reader-vn-enabled') === 'true',
+                autoScrollEnabled: localStorage.getItem('reader-auto-scroll-enabled') === 'true',
+                autoScrollSpeed: parseFloat(localStorage.getItem('reader-auto-scroll-speed') || '20'),
+                vnAutoEnabled: localStorage.getItem('reader-vn-auto-enabled') === 'true',
+                vnAutoWpm: parseInt(localStorage.getItem('reader-vn-auto-wpm') || '200', 10),
+                vnAutoBase: parseFloat(localStorage.getItem('reader-vn-auto-base') || '0.8'),
+                vnAutoScale: localStorage.getItem('reader-vn-auto-scale') !== 'false'
             }
         };
 
@@ -1121,7 +1454,11 @@
             if (parsed.reader) {
                 if (parsed.reader.bookmark?.path) {
                     localStorage.setItem('chronos_bookmark_path', parsed.reader.bookmark.path);
-                    localStorage.setItem('chronos_bookmark_ratio', String(parsed.reader.bookmark.ratio || 0));
+                    const importedIdx = parsed.reader.bookmark.paragraphIndex;
+                    if (Number.isInteger(importedIdx) && importedIdx >= 0) {
+                        VnMode.rememberProgress(importedIdx);
+                    }
+                    localStorage.removeItem('chronos_bookmark_ratio');
                     count++;
                 }
                 if (parsed.reader.settings) {
@@ -1141,7 +1478,19 @@
                         displaySpeed: 'reader-display-speed',
                         zenEnabled: 'reader-zen-enabled',
                         spotlightEnabled: 'reader-spotlight-enabled',
-                        spotlightSize: 'reader-spotlight-size'
+                        spotlightSize: 'reader-spotlight-size',
+                        vnEnabled: 'reader-vn-enabled',
+                        vnTypeSpeed: 'reader-vn-type-speed',
+                        vnBloomDuration: 'reader-vn-bloom-duration',
+                        vnFontSize: 'reader-vn-font-size',
+                        vnStepSfx: 'reader-vn-step-sfx',
+                        vnTypeSfx: 'reader-vn-type-sfx',
+                        autoScrollEnabled: 'reader-auto-scroll-enabled',
+                        autoScrollSpeed: 'reader-auto-scroll-speed',
+                        vnAutoEnabled: 'reader-vn-auto-enabled',
+                        vnAutoWpm: 'reader-vn-auto-wpm',
+                        vnAutoBase: 'reader-vn-auto-base',
+                        vnAutoScale: 'reader-vn-auto-scale'
                     };
                     Object.entries(parsed.reader.settings).forEach(([k, v]) => {
                         const sk = readerKeyMap[k] || `reader-${k}`;
@@ -1686,6 +2035,7 @@
                     const confirmed = confirm(`⚠️ SECURITY CLEARANCE OVERRIDE\n\nYou are about to bypass KGB/MVD protocol and forcibly unlock "${chapterName}" without completing the required prerequisite.\n\nDo you want to proceed and unlock this chapter?`);
                     if (confirmed) {
                         clearTimeout(saveScrollTimeout);
+                        VnMode.rememberProgress(0);
                         localStorage.removeItem('chronos_bookmark_ratio');
                         const wrapper = document.getElementById('document-wrapper');
                         if (wrapper) wrapper.scrollTop = 0;
@@ -1707,6 +2057,7 @@
             }
 
             setupPrevNextButtons();
+            VnMode.destroy();
             setTimeout(() => { isLoadingDocument = false; }, 100);
             return;
         }
@@ -1839,23 +2190,50 @@
         setupChapterKeywords(path);
         setupPrevNextButtons();
 
+        // 8b. Visual Novel Mode (mutually exclusive with Zen Mode)
+        if (settings.vnEnabled && !isModeCapableDocument()) {
+            settings.vnEnabled = false;
+            localStorage.setItem('reader-vn-enabled', 'false');
+        }
+        if (settings.zenEnabled && !isModeCapableDocument()) {
+            settings.zenEnabled = false;
+            localStorage.setItem('reader-zen-enabled', 'false');
+        }
+        if (settings.vnEnabled) {
+            settings.zenEnabled = false;
+            localStorage.setItem('reader-zen-enabled', 'false');
+            document.body.classList.remove('zen-mode', 'spotlight-enabled');
+            // Only a real chapter change restarts at the title; a page reload of the
+            // same chapter must resume the saved paragraph.
+            VnMode.startAtTitle = VnMode.loadedPath !== null && VnMode.loadedPath !== path;
+            VnMode.loadedPath = path;
+            VnMode.init();
+        } else {
+            VnMode.destroy();
+        }
+
         // 9. Restore scroll position
+        // The restore scroll must not overwrite the cross-mode paragraph bookmark.
+        VnMode.suppressScrollSync = true;
+        setTimeout(() => { VnMode.suppressScrollSync = false; }, 600);
         const savedPath = localStorage.getItem('chronos_bookmark_path');
         let restored = false;
         
-        if (!isResettingProgression && !window.isProgressionResetting && savedPath === path) {
-            const savedRatio = parseFloat(localStorage.getItem('chronos_bookmark_ratio') || '0');
-            if (savedRatio > 0.02) {
-                setTimeout(() => {
-                    if (isResettingProgression || window.isProgressionResetting || !wrapper) return;
-                    const scrollHeight = wrapper.scrollHeight - wrapper.clientHeight;
-                    wrapper.scrollTop = savedRatio * scrollHeight;
-                    showResumeToast();
-                    triggerSpotlightUpdate();
-                }, 100);
-                restored = true;
-            }
+        const savedParaIdx = VnMode.recallProgress();
+        if (!isResettingProgression && !window.isProgressionResetting && savedPath === path && savedParaIdx >= 0) {
+            // Paragraph bookmark wins over the legacy scroll ratio: it is the same
+            // anchor every mode uses, so modes can never disagree.
+            setTimeout(() => {
+                if (isResettingProgression || window.isProgressionResetting || !wrapper) return;
+                scrollBlockToReadingLine(savedParaIdx);
+                showResumeToast();
+                triggerSpotlightUpdate();
+            }, 100);
+            restored = true;
         }
+
+        // Legacy scroll-ratio bookmarks are intentionally ignored: the paragraph
+        // index is the only bookmark, so modes can never disagree.
 
         if (!restored && wrapper) {
             wrapper.scrollTop = 0;
@@ -1866,6 +2244,10 @@
             setTimeout(() => {
                 if (wrapper && !restored) wrapper.scrollTop = 0;
             }, 50);
+        }
+
+        if (settings.autoScrollEnabled || settings.vnAutoEnabled) {
+            setTimeout(() => { if (AutoMode.enabled()) AutoMode.start(); }, 700);
         }
 
         // 10. Reveal the new content with Electro-Cellulose E-Paper Magnetic Refresh
@@ -2347,7 +2729,7 @@
         }
 
         const bodyContainer = document.getElementById('document-body');
-        const plainText = bodyContainer ? (bodyContainer.innerText || "") : "";
+        const plainText = bodyContainer ? (bodyContainer.textContent || "") : "";
         const words = plainText.trim().split(/\s+/).filter(w => {
             if (!w) return false;
             if (/^\[\d+\]$/.test(w)) return false; // exclude footnote markers like [1]
@@ -2436,6 +2818,30 @@
     }
 
     // 10. Interactive Footnote Tooltips
+    // Character spans in VN mode sit above superscripts, so handle their clicks in capture phase.
+    function setupVnFootnoteDelegation() {
+        document.addEventListener('click', (e) => {
+            const ref = e.target.closest ? e.target.closest('.footnote-ref') : null;
+            if (!ref) return;
+            e.stopPropagation();
+            e.preventDefault();
+            const tooltip = document.getElementById('footnote-tooltip');
+            if (!tooltip) return;
+            const wasOpen = ref.classList.contains('is-open');
+            document.querySelectorAll('.footnote-ref.is-open').forEach(r => r.classList.remove('is-open'));
+            ref.classList.toggle('is-open', !wasOpen);
+            if (ref.classList.contains('is-open')) {
+                const content = footnoteMap[ref.dataset.hash] || 'Footnote definition not found.';
+                const tipContent = tooltip.querySelector('.tooltip-content');
+                if (tipContent) tipContent.innerHTML = content;
+                positionFootnoteCard(tooltip, ref.getBoundingClientRect());
+            } else if (!document.querySelector('.footnote-ref.is-open')) {
+                tooltip.classList.remove('visible');
+                tooltip.classList.add('hidden');
+            }
+        }, true);
+    }
+
     function setupFootnotesTooltips() {
         const tooltip = document.getElementById('footnote-tooltip');
         const tooltipContent = tooltip.querySelector('.tooltip-content');
@@ -2716,12 +3122,13 @@
                 const isTitlePage = activeDoc && activeDoc.title.toLowerCase().includes('title page');
                 if (isTitlePage) return;
 
-                const scrollRatio = scrollHeight > 0 ? scrollTop / scrollHeight : 0;
-                if (scrollRatio > 0.02) {
-                    localStorage.setItem('chronos_bookmark_path', activeDocPath);
-                    localStorage.setItem('chronos_bookmark_ratio', scrollRatio.toString());
-                } else {
-                    localStorage.removeItem('chronos_bookmark_ratio');
+                // Paragraph bookmark is the single source of truth (no scroll ratio).
+                if (!VnMode.isActive() && !VnMode.transitioning && !VnMode.suppressScrollSync) {
+                    const idx = VnMode.indexAtReadingLine();
+                    if (idx >= 0) {
+                        VnMode.rememberProgress(idx);
+                        localStorage.setItem('chronos_bookmark_path', activeDocPath);
+                    }
                 }
             }, 300);
         });
@@ -2762,7 +3169,8 @@
             restartBtn.addEventListener('click', () => {
                 wrapper.scrollTop = 0;
                 if (activeDocPath) {
-                    localStorage.setItem('chronos_bookmark_ratio', '0');
+                    VnMode.rememberProgress(0);
+                    localStorage.removeItem('chronos_bookmark_ratio');
                 }
                 hideResumeToast();
             });
@@ -2811,7 +3219,7 @@
         }
 
         const viewportHeight = window.innerHeight;
-        const targetCenter = viewportHeight * 0.35; // 35% down from top
+        const targetCenter = VnMode.readingLine();
 
         // Find currently closest block to targetCenter to update focusedParagraphIndex
         let closestIndex = -1;
@@ -2852,6 +3260,10 @@
     }
 
     function setupZenModeEvents() {
+        setupModeSettingsButton();
+        setupAutoPauseEvents();
+        setupAutoDrawerEvents();
+        setupVnFootnoteDelegation();
         const zenModeToggle = document.getElementById('zen-mode-toggle');
         const spotlightToggle = document.getElementById('spotlight-toggle');
         const spotlightSizeSelect = document.getElementById('spotlight-size-select');
@@ -2859,9 +3271,133 @@
 
         if (zenModeToggle) {
             zenModeToggle.addEventListener('change', (e) => {
-                settings.zenEnabled = e.target.checked;
-                applySettings();
+                if (!setZenMode(e.target.checked)) {
+                    e.target.checked = settings.zenEnabled;
+                    return;
+                }
+                const vnToggleEl = document.getElementById('vn-mode-toggle');
+                if (vnToggleEl) vnToggleEl.checked = settings.vnEnabled;
+            });
+        }
+
+        const vnModeToggle = document.getElementById('vn-mode-toggle');
+        if (vnModeToggle) {
+            vnModeToggle.addEventListener('change', (e) => {
+                if (!setVnMode(e.target.checked)) {
+                    e.target.checked = settings.vnEnabled;
+                    return;
+                }
+                const zenToggleEl = document.getElementById('zen-mode-toggle');
+                if (zenToggleEl) zenToggleEl.checked = settings.zenEnabled;
+            });
+        }
+
+        const vnTypeSlider = document.getElementById('vn-type-speed-slider');
+        if (vnTypeSlider) {
+            vnTypeSlider.addEventListener('input', (e) => {
+                settings.vnTypeSpeed = parseInt(e.target.value, 10);
+                const vnTypeVal = document.getElementById('vn-type-speed-val');
+                if (vnTypeVal) vnTypeVal.innerText = `${settings.vnTypeSpeed}ms`;
                 saveSettings();
+            });
+        }
+
+        const vnBloomSlider = document.getElementById('vn-bloom-duration-slider');
+        if (vnBloomSlider) {
+            vnBloomSlider.addEventListener('input', (e) => {
+                settings.vnBloomDuration = parseFloat(e.target.value);
+                const vnBloomVal = document.getElementById('vn-bloom-duration-val');
+                if (vnBloomVal) vnBloomVal.innerText = `${settings.vnBloomDuration.toFixed(2)}s`;
+                saveSettings();
+            });
+        }
+
+        const vnFontSlider = document.getElementById('vn-font-size-slider');
+        if (vnFontSlider) {
+            vnFontSlider.addEventListener('input', (e) => {
+                settings.vnFontSize = parseInt(e.target.value, 10);
+                const vnFontVal = document.getElementById('vn-font-size-val');
+                if (vnFontVal) vnFontVal.innerText = `${settings.vnFontSize}px`;
+                document.documentElement.style.setProperty('--vn-font-size', `${settings.vnFontSize}px`);
+                saveSettings();
+            });
+        }
+
+        const vnStepSfxToggle = document.getElementById('vn-step-sfx-toggle');
+        if (vnStepSfxToggle) {
+            vnStepSfxToggle.addEventListener('change', (e) => {
+                settings.vnStepSfx = e.target.checked;
+                saveSettings();
+            });
+        }
+
+        const vnTypeSfxToggle = document.getElementById('vn-type-sfx-toggle');
+        if (vnTypeSfxToggle) {
+            vnTypeSfxToggle.addEventListener('change', (e) => {
+                settings.vnTypeSfx = e.target.checked;
+                saveSettings();
+            });
+        }
+
+        const vnAutoToggle = document.getElementById('vn-auto-toggle');
+        if (vnAutoToggle) {
+            vnAutoToggle.addEventListener('change', (e) => {
+                settings.vnAutoEnabled = e.target.checked;
+                saveSettings(); applySettings();
+                AutoMode.pause();
+                if (settings.vnAutoEnabled) AutoMode.arm();
+            });
+        }
+        const vnAutoWpmSlider = document.getElementById('vn-auto-wpm-slider');
+        if (vnAutoWpmSlider) {
+            vnAutoWpmSlider.addEventListener('input', (e) => {
+                settings.vnAutoWpm = parseInt(e.target.value, 10);
+                const v = document.getElementById('vn-auto-wpm-val');
+                if (v) v.innerText = `${settings.vnAutoWpm} wpm`;
+                saveSettings();
+            });
+        }
+        const vnAutoBaseSlider = document.getElementById('vn-auto-base-slider');
+        if (vnAutoBaseSlider) {
+            vnAutoBaseSlider.addEventListener('input', (e) => {
+                settings.vnAutoBase = parseFloat(e.target.value);
+                const v = document.getElementById('vn-auto-base-val');
+                if (v) v.innerText = `${settings.vnAutoBase.toFixed(1)}s`;
+                saveSettings();
+            });
+        }
+        const vnAutoScaleToggle = document.getElementById('vn-auto-scale-toggle');
+        if (vnAutoScaleToggle) {
+            vnAutoScaleToggle.addEventListener('change', (e) => {
+                settings.vnAutoScale = e.target.checked;
+                saveSettings();
+            });
+        }
+        const autoScrollToggle = document.getElementById('auto-scroll-toggle');
+        if (autoScrollToggle) {
+            autoScrollToggle.addEventListener('change', (e) => {
+                settings.autoScrollEnabled = e.target.checked;
+                saveSettings(); applySettings();
+                AutoMode.pause();
+                if (settings.autoScrollEnabled) AutoMode.arm();
+            });
+        }
+        const autoScrollSlider = document.getElementById('auto-scroll-speed-slider');
+        if (autoScrollSlider) {
+            autoScrollSlider.addEventListener('input', (e) => {
+                settings.autoScrollSpeed = parseInt(e.target.value, 10);
+                const v = document.getElementById('auto-scroll-speed-val');
+                if (v) v.innerText = `${settings.autoScrollSpeed}s`;
+                saveSettings();
+            });
+        }
+
+        const vnExitBtn = document.getElementById('vn-exit-btn');
+        if (vnExitBtn) {
+            vnExitBtn.addEventListener('click', () => {
+                setVnMode(false);
+                const vnToggleEl = document.getElementById('vn-mode-toggle');
+                if (vnToggleEl) vnToggleEl.checked = false;
             });
         }
 
@@ -2883,11 +3419,326 @@
 
         if (zenExitBtn) {
             zenExitBtn.addEventListener('click', () => {
-                settings.zenEnabled = false;
-                applySettings();
-                saveSettings();
+                setZenMode(false);
+                const zenToggleEl = document.getElementById('zen-mode-toggle');
+                if (zenToggleEl) zenToggleEl.checked = false;
             });
         }
+    }
+
+    // Positions the footnote card next to an anchor rect, flipping above when needed
+    // and clamping so even a very long footnote stays inside the viewport.
+    function positionFootnoteCard(tooltip, rect) {
+        tooltip.classList.remove('hidden');
+        tooltip.classList.add('visible');
+        const tipW = tooltip.offsetWidth || 320;
+        const tipH = tooltip.offsetHeight || 160;
+        let top = rect.bottom + window.scrollY + 8;
+        let left = rect.left - tipW / 2 + rect.width / 2;
+        left = Math.max(10, Math.min(window.innerWidth - tipW - 10, left));
+        if (rect.bottom + 8 + tipH > window.innerHeight && rect.top - tipH - 8 > 0) {
+            top = rect.top + window.scrollY - tipH - 8;
+        }
+        const viewTop = window.scrollY + 10;
+        const viewBottom = window.scrollY + window.innerHeight - tipH - 10;
+        top = Math.max(viewTop, Math.min(top, viewBottom));
+        tooltip.style.top = `${top}px`;
+        tooltip.style.left = `${left}px`;
+    }
+
+    // Opens every footnote in the current paragraph at once; second press closes them.
+    function toggleActiveFootnotes() {
+        const tooltip = document.getElementById('footnote-tooltip');
+        if (!tooltip) return;
+        const openRefs = Array.from(document.querySelectorAll('.footnote-ref.is-open'));
+        if (openRefs.length > 0) {
+            openRefs.forEach(r => r.classList.remove('is-open'));
+            tooltip.classList.remove('visible');
+            tooltip.classList.add('hidden');
+            return;
+        }
+        let scope;
+        if (VnMode.isActive()) {
+            scope = document.querySelector('#document-body > *:not(.vn-hidden)');
+        } else {
+            // Zen / normal mode: nearest paragraph to the 35% reading line that HAS footnotes.
+            const blocks = Array.from(document.querySelectorAll('#document-body p, #document-body h1, #document-body h2, #document-body h3, #document-body h4, #document-body h5, #document-body h6, #document-body .scene-divider'));
+            const withRefs = blocks.filter(b => b.querySelector('.footnote-ref'));
+            const target = VnMode.readingLine();
+            let best = null, bestDist = Infinity;
+            withRefs.forEach(b => {
+                const r = b.getBoundingClientRect();
+                // Prefer blocks currently on screen; fall back to the nearest overall.
+                const onScreen = r.bottom > 0 && r.top < window.innerHeight;
+                const d = Math.abs((r.top + r.height / 2) - target) + (onScreen ? 0 : 100000);
+                if (d < bestDist) { bestDist = d; best = b; }
+            });
+            scope = best;
+        }
+        if (!scope) return;
+        const refs = Array.from(scope.querySelectorAll('.footnote-ref'));
+        if (refs.length === 0) return;
+        refs.forEach(r => r.classList.add('is-open'));
+        const first = footnoteMap[refs[0].dataset.hash] || 'Footnote definition not found.';
+        const content = refs.length > 1
+            ? refs.map((r, i) => `<p style="margin:0 0 8px 0;"><b>[${i + 1}]</b> ${footnoteMap[r.dataset.hash] || ''}</p>`).join('')
+            : first;
+        const tipContent = tooltip.querySelector('.tooltip-content');
+        if (tipContent) tipContent.innerHTML = content;
+        positionFootnoteCard(tooltip, refs[0].getBoundingClientRect());
+    }
+
+    // Zen and VN are reading modes for story chapters only — never the Title Page,
+    // Preface, or any other non-chapter document.
+    function isModeCapableDocument() {
+        const doc = docList.find(d => d.path === activeDocPath);
+        if (!doc) return false;
+        const title = (doc.title || '').toLowerCase();
+        if (title.includes('title page') || title.includes('preface')) return false;
+        return true;
+    }
+
+    // The single way any mode switch restores position: put block[index]'s centre on
+    // the 40% line. indexAtReadingLine() measures the same line, so the paragraph a
+    // reader sees is identical across Normal / Zen / VN.
+    function scrollBlockToReadingLine(index) {
+        const blocks = VnMode.collect();
+        const el = blocks[index];
+        if (!el) return;
+        VnMode.suppressScrollSync = true;
+        requestAnimationFrame(() => {
+            const wrapper = document.getElementById('document-wrapper');
+            if (wrapper) {
+                const r = el.getBoundingClientRect();
+                const target = VnMode.readingLine();
+                const delta = (r.top + r.height / 2) - target;
+                if (Math.abs(delta) > 1) wrapper.scrollTop += delta;
+            } else {
+                el.scrollIntoView({ block: 'center', behavior: 'auto' });
+            }
+            setTimeout(() => { VnMode.suppressScrollSync = false; }, 120);
+        });
+    }
+
+    function setVnMode(enabled) {
+        if (enabled && !isModeCapableDocument()) return false;
+        // Capture what the reader is looking at NOW: the debounced scroll handler
+        // has not necessarily flushed, so stored progress can be one paragraph stale.
+        const anchorIdx = VnMode.indexAtReadingLine();
+        settings.vnEnabled = enabled;
+        if (enabled && settings.zenEnabled) {
+            settings.zenEnabled = false;
+            localStorage.setItem('reader-zen-enabled', 'false');
+        }
+        applySettings();
+        saveSettings();
+        AutoMode.pause();
+        if (enabled) {
+            VnMode.startAtTitle = false;
+            VnMode.init();
+            // init() may have used a stale stored index; pin the captured anchor.
+            VnMode.show(anchorIdx, true);
+            VnMode.rememberProgress(anchorIdx);
+        } else {
+            VnMode.destroy();
+            scrollBlockToReadingLine(anchorIdx);
+            VnMode.rememberProgress(anchorIdx);
+        }
+        // A mode switch must not resurrect an auto the reader paused.
+        if (AutoMode.enabled() && !AutoMode.userPaused && !AutoMode.isSuspended()) AutoMode.start();
+        return true;
+    }
+
+    function setZenMode(enabled) {
+        if (enabled && !isModeCapableDocument()) return false;
+        // In VN the current block is authoritative; otherwise read the live line.
+        const wasVn = VnMode.isActive();
+        const wasZen = settings.zenEnabled && !enabled;
+        const anchorIdx = wasVn ? VnMode.index : VnMode.indexAtReadingLine();
+        settings.zenEnabled = enabled;
+        if (enabled && settings.vnEnabled) {
+            settings.vnEnabled = false;
+            localStorage.setItem('reader-vn-enabled', 'false');
+            VnMode.destroy();
+        }
+        applySettings();
+        saveSettings();
+        AutoMode.pause();
+        if (enabled) {
+            VnMode.rememberProgress(anchorIdx);
+            scrollBlockToReadingLine(anchorIdx);
+        } else if (wasVn || wasZen) {
+            // Leaving Zen or VN changes the layout height (sidebar/header hidden or
+            // shown), so the same scrollTop would show a different paragraph.
+            // Re-align the anchor block on every mode exit.
+            scrollBlockToReadingLine(anchorIdx);
+            VnMode.rememberProgress(anchorIdx);
+        }
+        if (AutoMode.enabled() && !AutoMode.isSuspended()) AutoMode.start();
+        return true;
+    }
+
+    // ── Auto-advance / auto-scroll ────────────────────────────────────────
+    // Normal + Zen share one continuous scroll; VN uses discrete paragraph dwell.
+    const AutoMode = {
+        rafId: null,
+        timer: null,
+        lastTs: 0,
+        pos: 0,
+        active: false,
+        // Set once the reader takes over. Auto stays off until explicitly re-armed,
+        // even across mode switches, instead of silently restarting itself.
+        userPaused: false,
+
+        isVn() { return VnMode.isActive(); },
+        suspended: false,
+        isSuspended() { return this.suspended; },
+        suspend() {
+            if (!this.active) return;
+            this.suspended = true;
+            this.stop();
+            this.active = false;   // let resume() -> start() actually restart the loop
+        },
+        resume() {
+            if (!this.suspended) return;
+            this.suspended = false;
+            if (this.enabled()) this.start();
+        },
+        enabled() { return this.isVn() ? settings.vnAutoEnabled : settings.autoScrollEnabled; },
+
+        // Any manual interaction hands control back to the reader.
+        pause() {
+            this.stop();
+            this.active = false;
+            this.suspended = false;
+            this.userPaused = true;
+            updateAutoIndicator();
+        },
+
+        // Explicit re-arm (A key or the settings toggle turning auto on).
+        arm() {
+            this.userPaused = false;
+            this.suspended = false;
+            this.start();
+        },
+
+        stop() {
+            if (this.rafId) { cancelAnimationFrame(this.rafId); this.rafId = null; }
+            if (this.timer) { clearTimeout(this.timer); this.timer = null; }
+            this.lastTs = 0;
+        },
+
+        start() {
+            if (!this.enabled()) { this.pause(); return; }
+            if (this.userPaused) return;
+            if (this.active || this.suspended) return;
+            const blocked = document.getElementById('settings-drawer')?.classList.contains('visible')
+                || !document.getElementById('search-palette-modal')?.classList.contains('hidden')
+                || !document.getElementById('shortcuts-modal')?.classList.contains('hidden');
+            if (blocked) return;
+            this.active = true;
+            updateAutoIndicator();
+            if (this.isVn()) this.scheduleVn(); else this.scrollLoop();
+        },
+
+        scrollLoop() {
+            if (!this.active) return;
+            const wrapper = document.getElementById('document-wrapper');
+            if (!wrapper) { this.pause(); return; }
+            // Float accumulator: at slow speeds a frame advances < 1px, and
+            // rounding that to an integer would never move the page.
+            this.pos = wrapper.scrollTop;
+            const step = (ts) => {
+                if (!this.active) return;
+                if (!this.lastTs) this.lastTs = ts;
+                const dt = Math.min(0.1, (ts - this.lastTs) / 1000);
+                this.lastTs = ts;
+                const perScreen = Math.max(4, settings.autoScrollSpeed);
+                const pxPerSec = wrapper.clientHeight / perScreen;
+                const atEnd = this.pos + wrapper.clientHeight >= wrapper.scrollHeight - 2;
+                if (atEnd) { this.pause(); return; }
+                this.pos += pxPerSec * dt;
+                // #document-wrapper has scroll-behavior: smooth, which swallows
+                // per-frame scrollTop writes. Force instant positioning instead.
+                wrapper.scrollTo({ top: this.pos, behavior: 'instant' });
+                this.rafId = requestAnimationFrame(step);
+            };
+            this.rafId = requestAnimationFrame(step);
+        },
+
+        scheduleVn() {
+            if (!this.active || !this.isVn()) return;
+            if (VnMode.typing) { this.timer = setTimeout(() => this.scheduleVn(), 120); return; }
+            const el = VnMode.blocks[VnMode.index];
+            if (!el) { this.pause(); return; }
+            if (VnMode.index >= VnMode.blocks.length - 1) {
+                // Last paragraph: dwell, then stop rather than auto-changing chapter.
+                this.timer = setTimeout(() => this.pause(), this.vnDwellMs(el));
+                return;
+            }
+            this.timer = setTimeout(() => {
+                if (!this.active) return;
+                VnMode.next();
+                this.scheduleVn();
+            }, this.vnDwellMs(el));
+        },
+
+        vnDwellMs(el) {
+            const words = (el.textContent || '').trim().split(/\s+/).filter(Boolean).length;
+            const base = Math.max(0, settings.vnAutoBase) * 1000;
+            const wpm = Math.max(60, settings.vnAutoWpm || 200);
+            const scaled = settings.vnAutoScale ? (words / wpm) * 60000 : 0;
+            return Math.round(Math.max(1500, Math.min(12000, base + scaled)));
+        }
+    };
+
+    function updateAutoIndicator() {
+        const el = document.getElementById('auto-indicator');
+        if (!el) return;
+        const on = (AutoMode.active || AutoMode.suspended) && AutoMode.enabled();
+        el.classList.toggle('hidden', !on);
+        el.classList.toggle('vn', AutoMode.isVn());
+        el.title = AutoMode.isVn() ? 'Auto-advance on — press A or interact to pause' : 'Auto-scroll on — press A or scroll to pause';
+    }
+
+    function setupAutoDrawerEvents() {
+        const drawer = document.getElementById('settings-drawer');
+        const backdrop = document.getElementById('settings-backdrop');
+        const sync = () => {
+            if (drawer?.classList.contains('visible')) AutoMode.suspend();
+            else AutoMode.resume();
+        };
+        new MutationObserver(sync).observe(drawer, { attributes: true, attributeFilter: ['class'] });
+        backdrop?.addEventListener('click', () => setTimeout(sync, 0));
+        document.getElementById('settings-close-btn')?.addEventListener('click', () => setTimeout(sync, 0));
+    }
+
+    function setupAutoPauseEvents() {
+        const wrapper = document.getElementById('document-wrapper');
+        ['click', 'wheel', 'touchstart'].forEach(evt => {
+            wrapper?.addEventListener(evt, () => { if (AutoMode.active) AutoMode.pause(); }, { passive: true });
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && AutoMode.active) AutoMode.pause();
+        });
+    }
+
+    function setupModeSettingsButton() {
+        document.getElementById('vn-prev-chapter')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const b = document.getElementById('prev-chapter-btn');
+            if (b && !b.disabled) b.click();
+        });
+        document.getElementById('vn-next-chapter')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const b = document.getElementById('next-chapter-btn');
+            if (b && !b.disabled) b.click();
+        });
+
+        document.getElementById('zen-settings-btn')?.addEventListener('click', () => {
+            document.getElementById('settings-drawer')?.classList.add('visible');
+            document.getElementById('settings-backdrop')?.classList.add('visible');
+        });
     }
 
     function showShortcutsModal() {
@@ -2979,11 +3830,68 @@
                 return;
             }
 
-            // 'Z' key toggles Zen Focus Mode
-            if (e.key === 'z' || e.key === 'Z') {
-                settings.zenEnabled = !settings.zenEnabled;
-                applySettings();
+            // 'A' toggles auto-advance / auto-scroll for the current mode
+            if (e.key === 'a' || e.key === 'A') {
+                // One press always resumes a paused auto mode; a second press turns it off.
+                const turnOn = !AutoMode.active;
+                if (AutoMode.isVn()) settings.vnAutoEnabled = turnOn;
+                else settings.autoScrollEnabled = turnOn;
                 saveSettings();
+                AutoMode.pause();
+                applySettings();
+                // Explicit re-arm clears the user-paused latch.
+                if (turnOn) AutoMode.arm();
+                e.preventDefault();
+                return;
+            }
+
+            // Any navigation key hands control back to the reader.
+            if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) {
+                AutoMode.pause();
+            }
+
+            // Ctrl+Left/Right always change chapter (even in VN mode)
+            if ((e.ctrlKey || e.metaKey) && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+                const chapBtn = document.getElementById(e.key === 'ArrowLeft' ? 'prev-chapter-btn' : 'next-chapter-btn');
+                if (chapBtn && !chapBtn.disabled) {
+                    chapBtn.click();
+                    e.preventDefault();
+                }
+                return;
+            }
+
+            // VN mode: plain Left/Right step paragraphs, never chapters
+            if (VnMode.isActive() && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+                if (e.key === 'ArrowLeft') VnMode.prev(); else VnMode.next();
+                e.preventDefault();
+                return;
+            }
+
+            // 'V' key toggles Visual Novel Mode (crossable with Zen in either direction)
+            if (e.key === 'v' || e.key === 'V') {
+                setVnMode(!settings.vnEnabled);
+                e.preventDefault();
+                return;
+            }
+
+            // 'S' key opens/closes the Settings drawer
+            if (e.key === 's' || e.key === 'S') {
+                document.getElementById('settings-drawer')?.classList.toggle('visible');
+                document.getElementById('settings-backdrop')?.classList.toggle('visible');
+                e.preventDefault();
+                return;
+            }
+
+            // 'F' key opens/closes all footnote superscripts in the current paragraph
+            if (e.key === 'f' || e.key === 'F') {
+                toggleActiveFootnotes();
+                e.preventDefault();
+                return;
+            }
+
+            // 'Z' key toggles Zen Focus Mode (crossable with VN in either direction)
+            if (e.key === 'z' || e.key === 'Z') {
+                setZenMode(!settings.zenEnabled);
                 e.preventDefault();
             }
 
@@ -3043,7 +3951,7 @@
                 const blocks = Array.from(document.querySelectorAll('#document-body p, #document-body h1, #document-body h2, #document-body h3, #document-body h4, #document-body h5, #document-body h6, #document-body .scene-divider'));
                 if (blocks.length > 0) {
                     const wrapper = document.getElementById('document-wrapper');
-                    const targetCenter = window.innerHeight * 0.35;
+                    const targetCenter = VnMode.readingLine();
                     
                     if (focusedParagraphIndex < 0 || focusedParagraphIndex >= blocks.length) {
                         let minDistance = Infinity;
@@ -3103,9 +4011,10 @@
                     backdrop?.classList.remove('visible');
                     e.preventDefault();
                 } else if (settings.zenEnabled) {
-                    settings.zenEnabled = false;
-                    applySettings();
-                    saveSettings();
+                    setZenMode(false);
+                    e.preventDefault();
+                } else if (VnMode.isActive()) {
+                    setVnMode(false);
                     e.preventDefault();
                 }
             }

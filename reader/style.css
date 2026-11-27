@@ -1431,11 +1431,15 @@ button.char-color-picker-wrapper {
 /* 11.4. Footnote Tooltip - Soviet Archive Index Card */
 #footnote-tooltip {
     position: fixed;
+    --fn-font: var(--reader-font-size, 18px);
     background: var(--bg-secondary);
-    border: 2px solid var(--border-color);
+    border: calc(var(--fn-font) * 0.111) solid var(--border-color);
     border-radius: var(--border-radius-sm);
-    padding: 18px 20px 14px 20px;
-    max-width: 360px;
+    padding: calc(var(--fn-font) * 1) calc(var(--fn-font) * 1.11) calc(var(--fn-font) * 0.78) calc(var(--fn-font) * 1.11);
+    max-width: calc(var(--fn-font) * 20);
+    max-height: calc(100vh - 20px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     box-shadow: 0 12px 36px rgba(0,0,0,0.8), inset 0 0 0 1px var(--bg-tertiary);
     z-index: 1000;
     transition: opacity var(--transition-fast) ease-in-out;
@@ -1446,12 +1450,12 @@ button.char-color-picker-wrapper {
 #footnote-tooltip::before {
     content: "АРХИВНАЯ СПРАВКА // ARCHIVE REF";
     position: absolute;
-    top: -8px;
-    left: 12px;
+    top: calc(var(--fn-font) * -0.44);
+    left: calc(var(--fn-font) * 0.67);
     background: var(--bg-secondary);
-    padding: 0 6px;
+    padding: 0 calc(var(--fn-font) * 0.33);
     font-family: var(--font-mono);
-    font-size: 8px;
+    font-size: calc(var(--fn-font) * 0.44);
     letter-spacing: 1px;
     color: var(--text-tertiary);
     border: 1px solid var(--border-color);
@@ -1462,12 +1466,23 @@ button.char-color-picker-wrapper {
 }
 .tooltip-content {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: calc(var(--reader-font-size, 18px) * 0.72);
     color: var(--text-primary);
     line-height: 1.6;
     padding-right: 12px;
     letter-spacing: 0.3px;
 }
+/* The card and its text follow the active footnote size (VN size in VN mode) */
+body.vn-mode #footnote-tooltip {
+    --fn-font: var(--vn-font-size, 22px);
+}
+body.vn-mode .tooltip-content {
+    font-size: calc(var(--vn-font-size, 22px) * 0.72);
+}
+body:not(.vn-mode) #footnote-tooltip {
+    --fn-font: var(--reader-font-size, 18px);
+}
+
 .tooltip-close {
     position: absolute;
     top: 6px;
@@ -2948,3 +2963,184 @@ body.display-profile-crt.crt-static::after {
 }
 
 
+
+/* ── Visual Novel Mode ────────────────────────────────────────── */
+body.vn-mode #sidebar,
+body.vn-mode #main-header,
+body.vn-mode #progress-bar-container,
+body.vn-mode #metadata-dossier,
+body.vn-mode #chapter-nav,
+body.vn-mode #document-body > .footnotes-section {
+    display: none !important;
+}
+body.vn-mode #document-wrapper {
+    padding: 0;
+    overflow: hidden;
+}
+body.vn-mode #reader-container {
+    max-width: none;
+    min-height: 100vh;
+    margin: 0;
+}
+body.vn-mode #document-body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 88px max(28px, 12vw) 96px max(28px, 12vw);
+    box-sizing: border-box;
+}
+body.vn-mode #document-body > * { display: none; }
+body.vn-mode #document-body > .vn-hidden { display: none !important; }
+body.vn-mode #document-body > *:not(.vn-hidden) {
+    display: block;
+    width: 100%;
+    max-width: 40em;
+    margin: 0 auto;
+    font-size: var(--vn-font-size, 22px);
+    line-height: 1.75;
+    text-align: left;
+    overflow-wrap: break-word;
+}
+body.vn-mode #document-body > *:not(.vn-hidden) p,
+body.vn-mode #document-body p {
+    text-align: left;
+    text-justify: auto;
+}
+body.vn-mode #document-body > h1:not(.vn-hidden),
+body.vn-mode #document-body > h2:not(.vn-hidden) {
+    text-align: center;
+}
+
+/* Exit button must stay above the text and be clickable */
+/* Floating Settings Button (Zen + VN) — sits left of the search button */
+#zen-settings-btn {
+    position: fixed;
+    top: 24px;
+    right: 180px;
+    z-index: 999;
+    opacity: 0.15;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+#zen-settings-btn:hover {
+    opacity: 1;
+    transform: scale(1.05);
+}
+#zen-settings-btn.hidden {
+    display: none !important;
+}
+
+#vn-exit-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 120;
+    opacity: 0.25;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+#vn-exit-btn:hover { opacity: 1; transform: scale(1.06); }
+
+/* Typewriter + e-paper ink bloom */
+.vn-ch { opacity: 1; filter: none; }
+.vn-typing .vn-ch {
+    opacity: 0;
+    filter: blur(2.5px);
+    animation: vnCharBloom var(--vn-bloom-duration, 0.35s) cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--i) * var(--vn-type-step, 12) * 1ms);
+}
+@keyframes vnCharBloom {
+    0%   { opacity: 0; filter: blur(2.5px); }
+    50%  { opacity: 0.8; filter: blur(0.6px); }
+    100% { opacity: 1; filter: blur(0px); }
+}
+
+/* Footnote superscripts opened via the F key */
+.footnote-ref.is-open {
+    background: var(--accent-glow) !important;
+    box-shadow: 0 0 8px var(--accent) !important;
+}
+
+/* ── VN chapter navigation arrows (flank the text box) ───────────── */
+.vn-chapter-nav {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 45;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 14px 10px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    color: var(--text-primary);
+    cursor: pointer;
+    opacity: 1;
+    transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+}
+.vn-chapter-nav:hover {
+    border-color: var(--accent);
+    background: var(--bg-tertiary);
+    transform: translateY(-50%) scale(1.04);
+}
+.vn-chapter-nav.hidden { display: none !important; }
+.vn-prev { left: 18px; }
+.vn-next { right: 18px; }
+.vn-chapter-arrow {
+    font-family: var(--font-mono);
+    font-size: 20px;
+    line-height: 1;
+}
+.vn-chapter-hint {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.4px;
+    color: var(--text-tertiary);
+    writing-mode: horizontal-tb;
+}
+@media (max-width: 720px) {
+    .vn-prev { left: 6px; }
+    .vn-next { right: 6px; }
+    .vn-chapter-nav { padding: 10px 6px; }
+    .vn-chapter-hint { display: none; }
+}
+
+/* ── Auto-advance / auto-scroll indicator ───────────────────────── */
+#auto-indicator {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+    pointer-events: none;
+}
+#auto-indicator.hidden { display: none; }
+.auto-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: autoPulse 1.4s ease-in-out infinite;
+}
+.auto-label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1.2px;
+    color: var(--text-secondary);
+}
+@keyframes autoPulse {
+    0%, 100% { opacity: 0.35; transform: scale(0.85); }
+    50%      { opacity: 1; transform: scale(1.15); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .auto-dot { animation: none; opacity: 0.8; }
+}

@@ -43,7 +43,19 @@
                 displaySpeed: parseInt(localStorage.getItem('reader-display-speed') || '2', 10),
                 zenEnabled: localStorage.getItem('reader-zen-enabled') === 'true',
                 spotlightEnabled: localStorage.getItem('reader-spotlight-enabled') === 'true',
-                spotlightSize: parseInt(localStorage.getItem('reader-spotlight-size'), 10) || 3
+                spotlightSize: parseInt(localStorage.getItem('reader-spotlight-size'), 10) || 3,
+                vnEnabled: localStorage.getItem('reader-vn-enabled') === 'true',
+                vnTypeSpeed: parseInt(localStorage.getItem('reader-vn-type-speed') || '12', 10),
+                vnBloomDuration: parseFloat(localStorage.getItem('reader-vn-bloom-duration') || '0.35'),
+                vnFontSize: parseInt(localStorage.getItem('reader-vn-font-size') || '22', 10),
+                vnStepSfx: localStorage.getItem('reader-vn-step-sfx') !== 'false',
+                vnTypeSfx: localStorage.getItem('reader-vn-type-sfx') !== 'false',
+                autoScrollEnabled: localStorage.getItem('reader-auto-scroll-enabled') === 'true',
+                autoScrollSpeed: parseFloat(localStorage.getItem('reader-auto-scroll-speed') || '20'),
+                vnAutoEnabled: localStorage.getItem('reader-vn-auto-enabled') === 'true',
+                vnAutoWpm: parseInt(localStorage.getItem('reader-vn-auto-wpm') || '200', 10),
+                vnAutoBase: parseFloat(localStorage.getItem('reader-vn-auto-base') || '0.8'),
+                vnAutoScale: localStorage.getItem('reader-vn-auto-scale') !== 'false'
             };
 
             this.epaperTimeout = null;
@@ -105,6 +117,37 @@
 
             const zenToggle = document.getElementById('zen-mode-toggle');
             if (zenToggle) zenToggle.checked = this.settings.zenEnabled;
+
+            const vnToggle = document.getElementById('vn-mode-toggle');
+            if (vnToggle) vnToggle.checked = this.settings.vnEnabled;
+            if (this.settings.vnEnabled && this.settings.zenEnabled) {
+                this.settings.zenEnabled = false;
+                localStorage.setItem('reader-zen-enabled', 'false');
+                if (zenToggle) zenToggle.checked = false;
+            }
+            document.body.classList.toggle('vn-mode', this.settings.vnEnabled);
+            if (this.settings.vnEnabled) {
+                document.body.classList.remove('zen-mode');
+            }
+            const vnOptions = document.getElementById('vn-options-container');
+            if (vnOptions) vnOptions.style.display = this.settings.vnEnabled ? 'block' : 'none';
+            const vnTypeSlider = document.getElementById('vn-type-speed-slider');
+            if (vnTypeSlider) vnTypeSlider.value = this.settings.vnTypeSpeed;
+            const vnTypeVal = document.getElementById('vn-type-speed-val');
+            if (vnTypeVal) vnTypeVal.innerText = `${this.settings.vnTypeSpeed}ms`;
+            const vnBloomSlider = document.getElementById('vn-bloom-duration-slider');
+            if (vnBloomSlider) vnBloomSlider.value = this.settings.vnBloomDuration;
+            const vnBloomVal = document.getElementById('vn-bloom-duration-val');
+            if (vnBloomVal) vnBloomVal.innerText = `${Number(this.settings.vnBloomDuration).toFixed(2)}s`;
+            document.documentElement.style.setProperty('--vn-font-size', `${this.settings.vnFontSize}px`);
+            const vnFontSlider = document.getElementById('vn-font-size-slider');
+            if (vnFontSlider) vnFontSlider.value = this.settings.vnFontSize;
+            const vnFontVal = document.getElementById('vn-font-size-val');
+            if (vnFontVal) vnFontVal.innerText = `${this.settings.vnFontSize}px`;
+            const vnStepSfxToggle = document.getElementById('vn-step-sfx-toggle');
+            if (vnStepSfxToggle) vnStepSfxToggle.checked = this.settings.vnStepSfx;
+            const vnTypeSfxToggle = document.getElementById('vn-type-sfx-toggle');
+            if (vnTypeSfxToggle) vnTypeSfxToggle.checked = this.settings.vnTypeSfx;
 
             const spotlightToggle = document.getElementById('spotlight-toggle');
             if (spotlightToggle) spotlightToggle.checked = this.settings.spotlightEnabled;
@@ -214,6 +257,18 @@
             localStorage.setItem('reader-zen-enabled', this.settings.zenEnabled);
             localStorage.setItem('reader-spotlight-enabled', this.settings.spotlightEnabled);
             localStorage.setItem('reader-spotlight-size', this.settings.spotlightSize);
+            localStorage.setItem('reader-vn-enabled', this.settings.vnEnabled);
+            localStorage.setItem('reader-vn-type-speed', this.settings.vnTypeSpeed);
+            localStorage.setItem('reader-vn-bloom-duration', this.settings.vnBloomDuration);
+            localStorage.setItem('reader-vn-font-size', this.settings.vnFontSize);
+            localStorage.setItem('reader-vn-step-sfx', this.settings.vnStepSfx);
+            localStorage.setItem('reader-vn-type-sfx', this.settings.vnTypeSfx);
+            localStorage.setItem('reader-auto-scroll-enabled', this.settings.autoScrollEnabled);
+            localStorage.setItem('reader-auto-scroll-speed', this.settings.autoScrollSpeed);
+            localStorage.setItem('reader-vn-auto-enabled', this.settings.vnAutoEnabled);
+            localStorage.setItem('reader-vn-auto-wpm', this.settings.vnAutoWpm);
+            localStorage.setItem('reader-vn-auto-base', this.settings.vnAutoBase);
+            localStorage.setItem('reader-vn-auto-scale', this.settings.vnAutoScale);
         }
 
         triggerEpaperRefresh(callback = null) {
