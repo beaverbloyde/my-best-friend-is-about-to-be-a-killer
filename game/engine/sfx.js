@@ -166,6 +166,96 @@ class SFXEngine {
         noise.stop(now + 0.01);
     }
 
+    // 2b. VN paragraph step — soft paper slide + low wooden tick
+    playVnStep(direction = 1) {
+        if (!this.enabled || this.volume <= 0) return;
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+        const masterGain = ctx.createGain();
+        masterGain.gain.setValueAtTime(this.volume * 0.30, now);
+        masterGain.connect(ctx.destination);
+
+        // Filtered noise "paper slide"
+        const slideDur = 0.16;
+        const sampleCount = Math.floor(ctx.sampleRate * slideDur);
+        const noiseBuffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < sampleCount; i++) {
+            const env = Math.sin(Math.PI * (i / sampleCount));
+            data[i] = (Math.random() * 2 - 1) * env * 0.55;
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = noiseBuffer;
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(direction > 0 ? 2400 : 1700, now);
+        bp.frequency.exponentialRampToValueAtTime(direction > 0 ? 1200 : 2600, now + slideDur);
+        bp.Q.setValueAtTime(0.9, now);
+        const nGain = ctx.createGain();
+        nGain.gain.setValueAtTime(0.5, now);
+        nGain.gain.exponentialRampToValueAtTime(0.001, now + slideDur);
+        noise.connect(bp); bp.connect(nGain); nGain.connect(masterGain);
+
+        // Wooden tick body
+        const osc = ctx.createOscillator();
+        const oGain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(direction > 0 ? 420 : 330, now);
+        osc.frequency.exponentialRampToValueAtTime(120, now + 0.05);
+        oGain.gain.setValueAtTime(0.5, now);
+        oGain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+        osc.connect(oGain); oGain.connect(masterGain);
+
+        noise.start(now); noise.stop(now + slideDur);
+        osc.start(now); osc.stop(now + 0.07);
+    }
+
+    // 2c. VN typewriter blip — short filtered tick, randomised per character batch
+    playVnType() {
+        if (!this.enabled || this.volume <= 0) return;
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+        const masterGain = ctx.createGain();
+        masterGain.gain.setValueAtTime(this.volume * 0.16, now);
+        masterGain.connect(ctx.destination);
+
+        // Three variants so repeated characters do not sound machine-gunned
+        const variant = Math.floor(Math.random() * 3);
+        const baseFreq = [2100, 2600, 1750][variant];
+        const dur = [0.022, 0.030, 0.018][variant];
+
+        const osc = ctx.createOscillator();
+        const oGain = ctx.createGain();
+        osc.type = variant === 1 ? 'square' : 'triangle';
+        osc.frequency.setValueAtTime(baseFreq * (0.94 + Math.random() * 0.12), now);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.55, now + dur);
+        oGain.gain.setValueAtTime(0.55, now);
+        oGain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(oGain); oGain.connect(masterGain);
+
+        // Tiny ink-scratch noise transient
+        const sampleCount = Math.floor(ctx.sampleRate * 0.006);
+        const nb = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
+        const d = nb.getChannelData(0);
+        for (let i = 0; i < sampleCount; i++) d[i] = (Math.random() * 2 - 1) * 0.5;
+        const noise = ctx.createBufferSource();
+        noise.buffer = nb;
+        const hp = ctx.createBiquadFilter();
+        hp.type = 'highpass';
+        hp.frequency.setValueAtTime(4500, now);
+        const nGain = ctx.createGain();
+        nGain.gain.setValueAtTime(0.22, now);
+        nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.006);
+        noise.connect(hp); hp.connect(nGain); nGain.connect(masterGain);
+
+        osc.start(now); osc.stop(now + dur + 0.01);
+        noise.start(now); noise.stop(now + 0.008);
+    }
+
     // 3. Keyword Snap / Slot Latch (keyword dropped into slot)
     playSnap() {
         if (!this.enabled || this.volume <= 0) return;
