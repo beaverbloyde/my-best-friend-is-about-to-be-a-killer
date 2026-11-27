@@ -1,0 +1,511 @@
+{
+  "id": "chapter_01_on_the_right_track",
+  "chapterScope": [
+    "content/046bd7b1eb132.nwd"
+  ],
+  "meta": {
+    "title": "CASE 6: ON THE RIGHT TRACK",
+    "subtitle": "Dmitrey Ruzhin's Apartment // 14 APRIL 2118",
+    "docketTitle": "📋 VISIT RECONSTRUCTION // DMITREY RUZHIN",
+    "author": "Beaver Bloyde",
+    "version": "1.0",
+    "successMessage": "☭ DEDUCTION VERIFIED! The evidence places Anatoley at Dmitrey's apartment—and contradicts Dmitrey's denial of seeing his father this week."
+  },
+  "timeline": {
+    "Entryway": {
+      "time": "Entryway",
+      "title": "At the Entrance",
+      "location": "Dmitrey's Apartment",
+      "clues": [
+        {
+          "type": "Footwear",
+          "title": "Nadya's Boots",
+          "text": "A pair of dark-brown leather ankle [boot:plural] sits by the entrance. The right toe has a narrow scrape; packed snow remains in the tread."
+        },
+        {
+          "type": "Footwear",
+          "title": "Luka's Boots",
+          "text": "A pair of charcoal insulated lace-up [boot:plural] rests beside the wall. A rectangular repair patch covers the left heel, and the laces do not match."
+        },
+        {
+          "type": "Footwear",
+          "title": "Lin's Boots",
+          "text": "A pair of burgundy winter [boot:plural] with pale cuffs and blue lace toggles sits beside the others. The left toe is scuffed."
+        },
+        {
+          "type": "Footwear",
+          "title": "Work Boots",
+          "text": "A pair of dark-green work [boot:plural] stands beside the entrance mat."
+        },
+        {
+          "type": "Footwear",
+          "title": "Heavy Work Boots",
+          "text": "A pair of heavy brown work [boot:plural] has reinforced toes and deep block-pattern soles. A small [winged_wheel] is stamped on each tongue."
+        }
+      ]
+    },
+    "Living Room": {
+      "time": "Living Room",
+      "title": "Living Room",
+      "location": "Dmitrey's Apartment",
+      "clues": [
+        {
+          "type": "Physical Evidence",
+          "title": "Beer Cans",
+          "text": "Empty cans from two [beer] brands are on the dining table in [dmitrey_apartment]. One label identifies a brewery in Russia, the other from the DPRK."
+        },
+        {
+          "type": "Physical Evidence",
+          "title": "Paper Filters",
+          "text": "Several used [weed_filters] lie on the floor of the living room near the couch."
+        },
+        {
+          "type": "Physical Evidence",
+          "title": "Cold Leftovers",
+          "text": "Cold leftover food remains on plates on the dining table."
+        },
+        {
+          "type": "Physical Evidence",
+          "title": "Leather Jacket",
+          "text": "A black [leather_jacket] hangs over the back of a chair. A small cloth badge shows a crossed [hammer_and_wrench]; no name or initials are visible."
+        }
+      ]
+    },
+    "Balcony": {
+      "time": "Balcony",
+      "title": "Balcony",
+      "location": "Dmitrey's Apartment",
+      "clues": [
+        {
+          "type": "Observation",
+          "title": "View of the Scrapyard",
+          "text": "From the balcony rail, the [scrapyard] and the burn-marked spot where [igor_car] was found [burning:past] are visible below."
+        },
+        {
+          "type": "Physical Evidence",
+          "title": "Cans and Filters",
+          "text": "More empty cans from the two beer brands inside and several used [weed_filters] are on the balcony floor."
+        },
+        {
+          "type": "Observation",
+          "title": "Billboard",
+          "text": "Beyond the balcony rail, a red-lit billboard above the [city_centre] carries [ussr] emblem, a rocket, and the words [cosmonautics_day], 12 April."
+        }
+      ]
+    },
+    "Interview": {
+      "time": "Interview",
+      "title": "Dmitrey's Interview",
+      "location": "Dmitrey's Living Room",
+      "clues": [
+        {
+          "type": "Interview Transcript",
+          "title": "The Party",
+          "text": "Explaining the state of the apartment, Dmitrey mentioned [party_last_night].",
+          "quote": "Sorry… I-I had a party last night, and I only woke up about an hour ago."
+        },
+        {
+          "type": "Interview Transcript",
+          "title": "His Father's Work and Family",
+          "text": "Asked about [father_background], Dmitrey answered.",
+          "quote": "He used to be a [railway_engineer]. And yes, I’m his only family. My parents divorced when I was two…"
+        },
+        {
+          "type": "Interview Transcript",
+          "title": "His Last Contact with His Father",
+          "text": "Nadya asked Dmitrey [last_contact] and whether it had been this week.",
+          "quote": "No. We live separately. We usually just chat or call."
+        },
+        {
+          "type": "Interview Transcript",
+          "title": "His Father's Usual Company",
+          "text": "In response to a question about [usual_whereabouts], Dmitrey said:",
+          "quote": "He likes to meet up with his [retired_colleagues] at the [train_station]. They usually share a few [drink:plural] and [smoke] while they catch up. I don't know any of them, but you could ask around there."
+        },
+        {
+          "type": "Interview Transcript",
+          "title": "Possible Enemies",
+          "text": "Asked whether his father had any [possible_enemies], Dmitrey replied:",
+          "quote": "No. He’s a good person, through and through. I doubt anyone would want him gone or missing…"
+        },
+        {
+          "type": "Interview Transcript",
+          "title": "The Scrapyard",
+          "text": "Asked [scrapyard_observations], Dmitrey answered:",
+          "quote": "I don’t really pay attention to that place."
+        }
+      ]
+    },
+    "Profiles": {
+      "time": "Reference Files",
+      "title": "Person Profiles",
+      "location": "Investigation Notes",
+      "clues": [
+        {
+          "type": "Person Profile",
+          "title": "Anatoley Ruzhin",
+          "text": "Name: [anatoley] Viktorovich Ruzhin\nGender: Male\n[birthday:title]: 12.08.2052\nOccupation: Retired"
+        },
+        {
+          "type": "Person Profile",
+          "title": "Dmitrey Ruzhin",
+          "text": "Name: [dmitrey] Anatoleyvich Ruzhin\nGender: Male\n[birthday:title]: 13.04.2091\nOccupation: Software Engineer"
+        },
+        {
+          "type": "Person Profile",
+          "title": "Igor Romashin",
+          "text": "Name: [igor] Valentinovich Romashin\nGender: Male\n[birthday:title]: 19.09.2060\nOccupation: Director of Logistics"
+        }
+      ]
+    }
+  },
+  "lore": {
+    "Ministry of Railways": {
+      "id": "lore-ministry-of-railways",
+      "tag": "USSR STATE DIRECTORY // TRANSPORT ADMINISTRATION",
+      "title": "USSR Ministry of Railways",
+      "fullName": "Министерство путей сообщения СССР (МПС СССР)",
+      "requiredWords": [
+        "railway_engineer",
+        "winged_wheel",
+        "hammer_and_wrench",
+        "ussr"
+      ],
+      "body": "The **Ministry of Railways (Министерство путей сообщения СССР [IPA_ru:mʲɪnʲɪsʲtʲɪrˈsʲtʲɪmə pʊˈtʲeɪ pəˈsʲit͡sʲɪjə ˈsɐskrʲ] (МПС СССР))** was a union-level ministry of [ussr], responsible for the national railway system and its administration. Union ministries of this kind held their portfolios directly, while republic-level bodies handled local matters.\n\nThe **winged wheel** appeared in Soviet railway iconography, with designs varying across periods and institutions. Crossed **hammer-and-wrench** motifs were also used in industrial and mechanical trades. These symbols appeared in a range of contexts; their exact form and use depended on the organization."
+    }
+  },
+  "categories": {
+    "name": {
+      "hex": "#38bdf8",
+      "icon": "👤",
+      "label": "Name"
+    },
+    "attendee_group": {
+      "hex": "#38bdf8",
+      "icon": "👥",
+      "label": "People / Groups"
+    },
+    "event": {
+      "hex": "#fb923c",
+      "icon": "🎂",
+      "label": "Occasion"
+    },
+    "activity": {
+      "hex": "#fbbf24",
+      "icon": "🥂",
+      "label": "Activity"
+    },
+    "location": {
+      "hex": "#34d399",
+      "icon": "📍",
+      "label": "Location"
+    },
+    "noun": {
+      "hex": "#94a3b8",
+      "icon": "📦",
+      "label": "Noun"
+    },
+    "item": {
+      "hex": "#94a3b8",
+      "icon": "📦",
+      "label": "Item"
+    },
+    "testimony_topic": {
+      "hex": "#fb7185",
+      "icon": "🗣️",
+      "label": "Testimony Topic"
+    },
+    "calendar": {
+      "hex": "#fb923c",
+      "icon": "📅",
+      "label": "Date"
+    },
+    "temporal": {
+      "hex": "#fb7185",
+      "icon": "🗓️",
+      "label": "Time Reference"
+    }
+  },
+  "keywords": {
+    "anatoley": {
+      "category": [
+        "name"
+      ],
+      "variations": {
+        "base": "Anatoley"
+      }
+    },
+    "dmitrey": {
+      "category": [
+        "name"
+      ],
+      "variations": {
+        "base": "Dmitrey"
+      }
+    },
+    "igor": {
+      "category": [
+        "name"
+      ],
+      "variations": {
+        "base": "Igor"
+      }
+    },
+    "friends": {
+      "category": [
+        "attendee_group"
+      ],
+      "variations": {
+        "base": "his friends"
+      }
+    },
+    "retired_colleagues": {
+      "category": [
+        "attendee_group"
+      ],
+      "variations": {
+        "base": "retired colleagues"
+      }
+    },
+    "dmitrey_apartment": {
+      "category": [
+        "location"
+      ],
+      "variations": {
+        "base": "Dmitrey's apartment"
+      }
+    },
+    "igor_car": {
+      "category": [
+        "noun"
+      ],
+      "variations": {
+        "base": "Igor's car"
+      }
+    },
+    "burning": {
+      "category": [
+        "event"
+      ],
+      "variations": {
+        "base": "burning",
+        "past": "burned"
+      }
+    },
+    "birthday": {
+      "category": [
+        "event"
+      ],
+      "variations": {
+        "base": "birthday"
+      }
+    },
+    "drink": {
+      "category": [
+        "activity"
+      ],
+      "variations": {
+        "base": "drink",
+        "continuous": "drinking",
+        "past": "drank",
+        "plural": "drinks"
+      }
+    },
+    "smoke": {
+      "category": [
+        "activity"
+      ],
+      "variations": {
+        "base": "smoke",
+        "continuous": "smoking",
+        "past": "smoked"
+      }
+    },
+    "boot": {
+      "category": [
+        "item"
+      ],
+      "variations": {
+        "base": "boot",
+        "plural": "boots"
+      }
+    },
+    "last_contact": {
+      "category": [
+        "testimony_topic"
+      ],
+      "variations": {
+        "base": "when he last saw Anatoley"
+      }
+    },
+    "party_last_night": {
+      "category": [
+        "testimony_topic"
+      ],
+      "variations": {
+        "base": "the party last night"
+      }
+    },
+    "father_background": {
+      "category": [
+        "testimony_topic"
+      ],
+      "variations": {
+        "base": "his father's background"
+      }
+    },
+    "usual_whereabouts": {
+      "category": [
+        "testimony_topic"
+      ],
+      "variations": {
+        "base": "his father's usual whereabouts"
+      }
+    },
+    "possible_enemies": {
+      "category": [
+        "testimony_topic"
+      ],
+      "variations": {
+        "base": "possible enemies"
+      }
+    },
+    "scrapyard_observations": {
+      "category": [
+        "testimony_topic"
+      ],
+      "variations": {
+        "base": "what he had noticed at the scrapyard"
+      }
+    },
+    "railway_engineer": {
+      "category": [
+        "noun"
+      ],
+      "variations": {
+        "base": "railway engineer"
+      }
+    },
+    "winged_wheel": {
+      "category": [
+        "noun"
+      ],
+      "variations": {
+        "base": "winged wheel"
+      }
+    },
+    "ussr": {
+      "category": [
+        "noun"
+      ],
+      "variations": {
+        "base": "the USSR"
+      }
+    },
+    "beer": {
+      "category": [
+        "noun"
+      ],
+      "variations": {
+        "base": "beer",
+        "plural": "beers"
+      }
+    },
+    "weed_filters": {
+      "category": [
+        "noun"
+      ],
+      "variations": {
+        "base": "weed filters"
+      }
+    },
+    "leather_jacket": {
+      "category": [
+        "item"
+      ],
+      "variations": {
+        "base": "leather jacket"
+      }
+    },
+    "hammer_and_wrench": {
+      "category": [
+        "noun"
+      ],
+      "variations": {
+        "base": "hammer and wrench"
+      }
+    },
+    "scrapyard": {
+      "category": [
+        "location"
+      ],
+      "variations": {
+        "base": "scrapyard"
+      }
+    },
+    "train_station": {
+      "category": [
+        "location"
+      ],
+      "variations": {
+        "base": "train station"
+      }
+    },
+    "work_place": {
+      "category": [
+        "location"
+      ],
+      "variations": {
+        "base": "Dmitrey's office"
+      }
+    },
+    "city_centre": {
+      "category": [
+        "location"
+      ],
+      "variations": {
+        "base": "city centre"
+      }
+    },
+    "cosmonautics_day": {
+      "category": [
+        "event"
+      ],
+      "variations": {
+        "base": "Cosmonautics Day"
+      }
+    }
+  },
+  "initialKeywords": [
+    "friends",
+    "work_place"
+  ],
+  "docket": {
+    "template": "Dmitrey's account leaves an unexplained gap in his father's last known movements.\n\nOn the night of 13 April:\nDmitrey's whereabouts: [slot:dmitrey_location:location].\nWho else was at the location: [slot:other_attendee:name,attendee_group].\nEvent at the location: the [slot:event:event] of [slot:event_target:name,noun].\n\nThis contradicts Dmitrey's claim about [slot:claim_topic:testimony_topic]."
+  },
+  "solution": {
+    "dmitrey_location": "dmitrey_apartment",
+    "other_attendee": "anatoley",
+    "event": "birthday",
+    "event_target": "dmitrey",
+    "claim_topic": "last_contact"
+  },
+  "hints": [
+    {
+      "stage": 1,
+      "title": "Stage 1: Review the Record",
+      "text": "Compare the dates in the profiles with the account of the gathering. Keep the observations separate from your interpretation of them."
+    },
+    {
+      "stage": 2,
+      "title": "Stage 2: Sort the Evidence",
+      "text": "Review the entryway and room-by-room evidence. Which details are directly observed, and which conclusions still need support?"
+    },
+    {
+      "stage": 3,
+      "title": "Stage 3: The Contradiction",
+      "text": "Compare the interview with the independent evidence. Is there a statement that cannot be reconciled with the rest of the record?"
+    }
+  ],
+  "keywordTags": {}
+}

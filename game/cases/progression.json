@@ -121,6 +121,39 @@
         "title": "CASE 5: THE \"WRITTEN\" SUMMARY",
         "teaser": "Solve CASE 5: THE \"WRITTEN\" SUMMARY to unlock."
       }
+    },
+    {
+      "target": "chapter_01_on_the_right_track",
+      "targetType": "case",
+      "targetTitle": "CASE 6: ON THE RIGHT TRACK",
+      "requires": {
+        "type": "chapter",
+        "id": "content/046bd7b1eb132.nwd",
+        "title": "Chapter 1.8: Hangover",
+        "teaser": "Read Chapter 1.8: Hangover to unlock Case 6: On The Right Track."
+      }
+    },
+    {
+      "target": "content/046bd7b1eb132.nwd",
+      "targetType": "chapter",
+      "targetTitle": "Chapter 1.8: Hangover",
+      "requires": {
+        "type": "chapter",
+        "id": "content/f20e8c9c1a276.nwd",
+        "title": "Chapter 1.7: Fake It Until You Make It",
+        "teaser": "Read Chapter 1.7: Fake It Until You Make It in the Novel Reader to unlock."
+      }
+    },
+    {
+      "target": "content/ed67a73d7eb04.nwd",
+      "targetType": "chapter",
+      "targetTitle": "Chapter 1.9: Outside Variable",
+      "requires": {
+        "type": "case",
+        "id": "chapter_01_on_the_right_track",
+        "title": "CASE 6: ON THE RIGHT TRACK",
+        "teaser": "Solve CASE 6: ON THE RIGHT TRACK to unlock."
+      }
     }
   ],
   "customNodes": [
@@ -143,6 +176,16 @@
       "id": "content/f20e8c9c1a276.nwd",
       "type": "chapter",
       "title": "Chapter 1.7: Fake It Until You Make It"
+    },
+    {
+      "id": "content/046bd7b1eb132.nwd",
+      "type": "chapter",
+      "title": "Chapter 1.8: Hangover"
+    },
+    {
+      "id": "content/ed67a73d7eb04.nwd",
+      "type": "chapter",
+      "title": "Chapter 1.9: Outside Variable"
     }
   ]
 }

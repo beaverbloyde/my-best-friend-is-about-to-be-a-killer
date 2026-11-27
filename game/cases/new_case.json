@@ -1,0 +1,89 @@
+{
+  "id": "new_case",
+  "meta": {
+    "title": "NEW INVESTIGATION CASE",
+    "subtitle": "DISTRICT 4 // TIME & LOCATION",
+    "docketTitle": "📋 OFFICIAL INVESTIGATION DOCKET",
+    "author": "Investigator",
+    "version": "1.0",
+    "successMessage": "☭ DEDUCTION VERIFIED! Case Successfully Solved!"
+  },
+  "timeline": {
+    "08:00": {
+      "time": "08:00",
+      "title": "08:00 (Crime Scene)",
+      "location": "Pogranichny District",
+      "clues": [
+        {
+          "type": "Physical Evidence",
+          "title": "Initial Observation",
+          "text": "An investigator arrived at the scene finding a discarded document."
+        }
+      ]
+    }
+  },
+  "lore": {},
+  "categories": {
+    "name": {
+      "hex": "#38bdf8",
+      "icon": "👤",
+      "label": "Name"
+    },
+    "location": {
+      "hex": "#34d399",
+      "icon": "📍",
+      "label": "Location"
+    },
+    "verb": {
+      "hex": "#fbbf24",
+      "icon": "⚡",
+      "label": "Verb"
+    },
+    "rank": {
+      "hex": "#f59e0b",
+      "icon": "🎖️",
+      "label": "Rank"
+    },
+    "calendar": {
+      "hex": "#fb923c",
+      "icon": "📅",
+      "label": "Calendar"
+    },
+    "temporal": {
+      "hex": "#fb7185",
+      "icon": "🌀",
+      "label": "Temporal"
+    },
+    "medical": {
+      "hex": "#c084fc",
+      "icon": "💊",
+      "label": "Medical"
+    },
+    "insignia": {
+      "hex": "#ca8a04",
+      "icon": "⭐",
+      "label": "Insignia"
+    },
+    "noun": {
+      "hex": "#94a3b8",
+      "icon": "📦",
+      "label": "Noun"
+    }
+  },
+  "keywords": {},
+  "initialKeywords": [],
+  "docket": {
+    "template": "At [num:time_hour:2:HH]:[num:time_min:2:MM], the suspect named [slot:p1_name:name] arrived at the [slot:p1_dest:location]."
+  },
+  "solution": {
+    "time_hour": "08",
+    "time_min": "00"
+  },
+  "hints": [
+    {
+      "stage": 1,
+      "title": "Stage 1: Initial Direction",
+      "text": "Review the earliest timestamps in the timeline to identify the suspect's destination."
+    }
+  ]
+}
