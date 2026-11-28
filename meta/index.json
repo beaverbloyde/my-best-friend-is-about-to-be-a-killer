@@ -1,7 +1,7 @@
 {
   "novelWriter.meta": {
     "version": "0x260102f0",
-    "timestamp": "2026-11-26 23:39:20"
+    "timestamp": "2026-11-29 00:13:04"
   },
   "novelWriter.tagsIndex": {},
   "novelWriter.itemIndex": {
@@ -15,7 +15,7 @@
         "meta": {"level": "H2", "title": "Chapter 1.1: Crime in the Future", "line": 1, "tag": "", "counts": [6491, 1110, 35]}
       },
       "document": {
-        "footnotes": ["fzt7s", "fbl9j", "fll77"]
+        "footnotes": ["fzt7s", "fll77", "fbl9j"]
       }
     },
     "8e0179d6fe5e5": {
@@ -42,7 +42,7 @@
         "meta": {"level": "H2", "title": "Chapter 1.3: The Charred Body", "line": 1, "tag": "", "counts": [8633, 1512, 50]}
       },
       "document": {
-        "footnotes": ["fg5hd", "fd6c9", "fvtrp"]
+        "footnotes": ["fg5hd", "fvtrp", "fd6c9"]
       }
     },
     "9d0d0bb96c432": {
@@ -50,7 +50,7 @@
         "meta": {"level": "H2", "title": "Chapter 1.4: Spark into the Flame", "line": 1, "tag": "", "counts": [12491, 2125, 58]}
       },
       "document": {
-        "footnotes": ["f9vcz", "fdzq1", "fmzbs", "fhmlh", "fdktc", "fdw5v", "f8ls9", "f6fc1", "fhj2d", "f7f8c", "f6m5z"]
+        "footnotes": ["f9vcz", "fdw5v", "f7f8c", "fhmlh", "fdktc", "f6fc1", "f8ls9", "f6m5z", "fmzbs", "fdzq1", "fhj2d"]
       }
     },
     "2096ffad5f12a": {
@@ -58,7 +58,7 @@
         "meta": {"level": "H2", "title": "Chapter 1.5: Prime Suspect", "line": 1, "tag": "", "counts": [10623, 1806, 63]}
       },
       "document": {
-        "footnotes": ["fhgc1", "fjhf9", "fr6dv"]
+        "footnotes": ["fjhf9", "fhgc1", "fr6dv"]
       }
     },
     "f78b1c18cc9f0": {
@@ -78,10 +78,18 @@
     },
     "ed67a73d7eb04": {
       "T0001": {
-        "meta": {"level": "H2", "title": "Chapter 1.9: Outside Variable", "line": 1, "tag": "", "counts": [13695, 2490, 142]}
+        "meta": {"level": "H2", "title": "Chapter 1.9: Outside Variable", "line": 1, "tag": "", "counts": [13700, 2491, 142]}
       },
       "document": {
         "footnotes": ["fqp0v"]
+      }
+    },
+    "18e181182e5a3": {
+      "T0001": {
+        "meta": {"level": "H2", "title": "Chapter 1.10: Gray Lie", "line": 1, "tag": "", "counts": [8466, 1560, 70]}
+      },
+      "document": {
+        "footnotes": ["ffs03"]
       }
     }
   }

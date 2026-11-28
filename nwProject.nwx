@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
-<novelWriterXML appVersion="26.1.2" hexVersion="0x260102f0" fileVersion="1.5" fileRevision="6" timeStamp="2026-11-26 23:39:20">
-  <project id="4fa27707-2fe7-4672-973b-74895539f09c" saveCount="74" autoCount="1805" editTime="583373">
+<novelWriterXML appVersion="26.1.2" hexVersion="0x260102f0" fileVersion="1.5" fileRevision="6" timeStamp="2026-11-29 00:13:04">
+  <project id="4fa27707-2fe7-4672-973b-74895539f09c" saveCount="76" autoCount="1972" editTime="595267">
     <name>My Best Friend is (about to be) A Killer</name>
     <author>Beaver Bloyde</author>
   </project>
@@ -9,14 +9,14 @@
     <language>en_GB</language>
     <spellChecking auto="yes">en_US</spellChecking>
     <lastHandle>
-      <entry key="editor">ed67a73d7eb04</entry>
-      <entry key="viewer">ed67a73d7eb04</entry>
+      <entry key="editor">18e181182e5a3</entry>
+      <entry key="viewer">18e181182e5a3</entry>
       <entry key="novel">e3cd568273a1d</entry>
       <entry key="outline">None</entry>
     </lastHandle>
     <autoReplace />
     <status>
-      <entry key="s03ddec" count="13" color="faded" shape="STAR">New</entry>
+      <entry key="s03ddec" count="14" color="faded" shape="STAR">New</entry>
       <entry key="s543b8b" count="0" color="red" shape="TRIANGLE">Note</entry>
       <entry key="sc8eaea" count="0" color="yellow" shape="CIRCLE_T">Draft</entry>
       <entry key="s8c0471" count="0" color="green" shape="STAR">Finished</entry>
@@ -28,7 +28,7 @@
       <entry key="i917a91" count="0" color="purple" shape="BLOCK_4">Main</entry>
     </importance>
   </settings>
-  <content items="16" novelWords="15892" notesWords="0" novelChars="91380" notesChars="0">
+  <content items="17" novelWords="17453" notesWords="0" novelChars="99851" notesChars="0">
     <item handle="e3cd568273a1d" parent="None" root="e3cd568273a1d" order="0" type="ROOT" class="NOVEL">
       <meta expanded="yes" />
       <name status="s03ddec" import="i96c4db">Novel</name>
@@ -74,8 +74,12 @@
       <name status="s03ddec" import="i96c4db" active="yes">Chapter 1.8: Hangover</name>
     </item>
     <item handle="ed67a73d7eb04" parent="e3cd568273a1d" root="e3cd568273a1d" order="10" type="FILE" class="NOVEL" layout="DOCUMENT">
-      <meta expanded="no" heading="H2" charCount="13695" wordCount="2490" paraCount="142" cursorPos="733" />
+      <meta expanded="no" heading="H2" charCount="13700" wordCount="2491" paraCount="142" cursorPos="14271" />
       <name status="s03ddec" import="i96c4db" active="yes">Chapter 1.9: Outside Variable</name>
+    </item>
+    <item handle="18e181182e5a3" parent="e3cd568273a1d" root="e3cd568273a1d" order="11" type="FILE" class="NOVEL" layout="DOCUMENT">
+      <meta expanded="no" heading="H2" charCount="8466" wordCount="1560" paraCount="70" cursorPos="8717" />
+      <name status="s03ddec" import="i96c4db" active="yes">Chapter 1.10: Gray Lie</name>
     </item>
     <item handle="b6e6b51b7f9b5" parent="None" root="b6e6b51b7f9b5" order="1" type="ROOT" class="PLOT">
       <meta expanded="no" />
