@@ -15,3 +15,4 @@ content/f78b1c18cc9f0.nwd  NOVEL      DOCUMENT  Chapter 1.6: Bootstrap
 content/f20e8c9c1a276.nwd  NOVEL      DOCUMENT  Chapter 1.7: Fake It Until You Make It
 content/046bd7b1eb132.nwd  NOVEL      DOCUMENT  Chapter 1.8: Hangover
 content/ed67a73d7eb04.nwd  NOVEL      DOCUMENT  Chapter 1.9: Outside Variable
+content/18e181182e5a3.nwd  NOVEL      DOCUMENT  Chapter 1.10: Gray Lie

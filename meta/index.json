@@ -1,7 +1,7 @@
 {
   "novelWriter.meta": {
     "version": "0x260102f0",
-    "timestamp": "2026-11-29 00:13:04"
+    "timestamp": "2026-11-29 01:04:13"
   },
   "novelWriter.tagsIndex": {},
   "novelWriter.itemIndex": {
@@ -86,7 +86,7 @@
     },
     "18e181182e5a3": {
       "T0001": {
-        "meta": {"level": "H2", "title": "Chapter 1.10: Gray Lie", "line": 1, "tag": "", "counts": [8466, 1560, 70]}
+        "meta": {"level": "H2", "title": "Chapter 1.10: Gray Lie", "line": 1, "tag": "", "counts": [8740, 1594, 75]}
       },
       "document": {
         "footnotes": ["ffs03"]

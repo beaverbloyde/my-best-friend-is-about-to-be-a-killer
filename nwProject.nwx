@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
-<novelWriterXML appVersion="26.1.2" hexVersion="0x260102f0" fileVersion="1.5" fileRevision="6" timeStamp="2026-11-29 00:13:04">
-  <project id="4fa27707-2fe7-4672-973b-74895539f09c" saveCount="76" autoCount="1972" editTime="595267">
+<novelWriterXML appVersion="26.1.2" hexVersion="0x260102f0" fileVersion="1.5" fileRevision="6" timeStamp="2026-11-29 01:04:13">
+  <project id="4fa27707-2fe7-4672-973b-74895539f09c" saveCount="77" autoCount="1974" editTime="598337">
     <name>My Best Friend is (about to be) A Killer</name>
     <author>Beaver Bloyde</author>
   </project>
@@ -28,7 +28,7 @@
       <entry key="i917a91" count="0" color="purple" shape="BLOCK_4">Main</entry>
     </importance>
   </settings>
-  <content items="17" novelWords="17453" notesWords="0" novelChars="99851" notesChars="0">
+  <content items="17" novelWords="17487" notesWords="0" novelChars="100125" notesChars="0">
     <item handle="e3cd568273a1d" parent="None" root="e3cd568273a1d" order="0" type="ROOT" class="NOVEL">
       <meta expanded="yes" />
       <name status="s03ddec" import="i96c4db">Novel</name>
@@ -78,7 +78,7 @@
       <name status="s03ddec" import="i96c4db" active="yes">Chapter 1.9: Outside Variable</name>
     </item>
     <item handle="18e181182e5a3" parent="e3cd568273a1d" root="e3cd568273a1d" order="11" type="FILE" class="NOVEL" layout="DOCUMENT">
-      <meta expanded="no" heading="H2" charCount="8466" wordCount="1560" paraCount="70" cursorPos="8717" />
+      <meta expanded="no" heading="H2" charCount="8740" wordCount="1594" paraCount="75" cursorPos="5701" />
       <name status="s03ddec" import="i96c4db" active="yes">Chapter 1.10: Gray Lie</name>
     </item>
     <item handle="b6e6b51b7f9b5" parent="None" root="b6e6b51b7f9b5" order="1" type="ROOT" class="PLOT">
