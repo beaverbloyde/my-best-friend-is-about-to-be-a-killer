@@ -1,7 +1,7 @@
 {
   "novelWriter.meta": {
     "version": "0x260102f0",
-    "timestamp": "2026-11-29 01:04:13"
+    "timestamp": "2026-11-29 19:18:33"
   },
   "novelWriter.tagsIndex": {},
   "novelWriter.itemIndex": {
@@ -15,7 +15,7 @@
         "meta": {"level": "H2", "title": "Chapter 1.1: Crime in the Future", "line": 1, "tag": "", "counts": [6491, 1110, 35]}
       },
       "document": {
-        "footnotes": ["fzt7s", "fll77", "fbl9j"]
+        "footnotes": ["fzt7s", "fbl9j", "fll77"]
       }
     },
     "8e0179d6fe5e5": {
@@ -42,7 +42,7 @@
         "meta": {"level": "H2", "title": "Chapter 1.3: The Charred Body", "line": 1, "tag": "", "counts": [8633, 1512, 50]}
       },
       "document": {
-        "footnotes": ["fg5hd", "fvtrp", "fd6c9"]
+        "footnotes": ["fg5hd", "fd6c9", "fvtrp"]
       }
     },
     "9d0d0bb96c432": {
@@ -50,7 +50,7 @@
         "meta": {"level": "H2", "title": "Chapter 1.4: Spark into the Flame", "line": 1, "tag": "", "counts": [12491, 2125, 58]}
       },
       "document": {
-        "footnotes": ["f9vcz", "fdw5v", "f7f8c", "fhmlh", "fdktc", "f6fc1", "f8ls9", "f6m5z", "fmzbs", "fdzq1", "fhj2d"]
+        "footnotes": ["fmzbs", "fdktc", "fdw5v", "fdzq1", "f9vcz", "f6m5z", "fhmlh", "fhj2d", "f7f8c", "f6fc1", "f8ls9"]
       }
     },
     "2096ffad5f12a": {
@@ -58,12 +58,12 @@
         "meta": {"level": "H2", "title": "Chapter 1.5: Prime Suspect", "line": 1, "tag": "", "counts": [10623, 1806, 63]}
       },
       "document": {
-        "footnotes": ["fjhf9", "fhgc1", "fr6dv"]
+        "footnotes": ["fjhf9", "fr6dv", "fhgc1"]
       }
     },
     "f78b1c18cc9f0": {
       "T0001": {
-        "meta": {"level": "H2", "title": "Chapter 1.6: Bootstrap", "line": 1, "tag": "", "counts": [16142, 2754, 86]}
+        "meta": {"level": "H2", "title": "Chapter 1.6: Bootstrap", "line": 1, "tag": "", "counts": [15653, 2720, 95]}
       }
     },
     "f20e8c9c1a276": {
