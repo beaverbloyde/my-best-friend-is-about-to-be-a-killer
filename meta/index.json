@@ -1,7 +1,7 @@
 {
   "novelWriter.meta": {
     "version": "0x260102f0",
-    "timestamp": "2026-11-29 19:18:33"
+    "timestamp": "2026-11-29 19:42:33"
   },
   "novelWriter.tagsIndex": {},
   "novelWriter.itemIndex": {
@@ -63,7 +63,7 @@
     },
     "f78b1c18cc9f0": {
       "T0001": {
-        "meta": {"level": "H2", "title": "Chapter 1.6: Bootstrap", "line": 1, "tag": "", "counts": [15653, 2720, 95]}
+        "meta": {"level": "H2", "title": "Chapter 1.6: Bootstrap", "line": 1, "tag": "", "counts": [14419, 2519, 109]}
       }
     },
     "f20e8c9c1a276": {

@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
-<novelWriterXML appVersion="26.1.2" hexVersion="0x260102f0" fileVersion="1.5" fileRevision="6" timeStamp="2026-11-29 19:18:33">
-  <project id="4fa27707-2fe7-4672-973b-74895539f09c" saveCount="79" autoCount="2000" editTime="605534">
+<novelWriterXML appVersion="26.1.2" hexVersion="0x260102f0" fileVersion="1.5" fileRevision="6" timeStamp="2026-11-29 19:42:33">
+  <project id="4fa27707-2fe7-4672-973b-74895539f09c" saveCount="79" autoCount="2003" editTime="606974">
     <name>My Best Friend is (about to be) A Killer</name>
     <author>Beaver Bloyde</author>
   </project>
@@ -10,7 +10,7 @@
     <spellChecking auto="yes">en_US</spellChecking>
     <lastHandle>
       <entry key="editor">f78b1c18cc9f0</entry>
-      <entry key="viewer">18e181182e5a3</entry>
+      <entry key="viewer">f78b1c18cc9f0</entry>
       <entry key="novel">e3cd568273a1d</entry>
       <entry key="outline">None</entry>
     </lastHandle>
@@ -28,7 +28,7 @@
       <entry key="i917a91" count="0" color="purple" shape="BLOCK_4">Main</entry>
     </importance>
   </settings>
-  <content items="17" novelWords="17740" notesWords="0" novelChars="101568" notesChars="0">
+  <content items="17" novelWords="17584" notesWords="0" novelChars="100556" notesChars="0">
     <item handle="e3cd568273a1d" parent="None" root="e3cd568273a1d" order="0" type="ROOT" class="NOVEL">
       <meta expanded="yes" />
       <name status="s03ddec" import="i96c4db">Novel</name>
@@ -62,7 +62,7 @@
       <name status="s03ddec" import="i96c4db" active="yes">Chapter 1.5: Prime Suspect</name>
     </item>
     <item handle="f78b1c18cc9f0" parent="e3cd568273a1d" root="e3cd568273a1d" order="7" type="FILE" class="NOVEL" layout="DOCUMENT">
-      <meta expanded="no" heading="H2" charCount="15504" wordCount="2686" paraCount="94" cursorPos="13310" />
+      <meta expanded="no" heading="H2" charCount="14492" wordCount="2530" paraCount="110" cursorPos="10853" />
       <name status="s03ddec" import="i96c4db" active="yes">Chapter 1.6: Bootstrap</name>
     </item>
     <item handle="f20e8c9c1a276" parent="e3cd568273a1d" root="e3cd568273a1d" order="8" type="FILE" class="NOVEL" layout="DOCUMENT">
