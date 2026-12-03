@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
-<novelWriterXML appVersion="26.1.2" hexVersion="0x260102f0" fileVersion="1.5" fileRevision="6" timeStamp="2026-11-29 19:42:33">
-  <project id="4fa27707-2fe7-4672-973b-74895539f09c" saveCount="79" autoCount="2003" editTime="606974">
+<novelWriterXML appVersion="26.1.2" hexVersion="0x260102f0" fileVersion="1.5" fileRevision="6" timeStamp="2026-12-03 12:47:25">
+  <project id="4fa27707-2fe7-4672-973b-74895539f09c" saveCount="82" autoCount="2031" editTime="623119">
     <name>My Best Friend is (about to be) A Killer</name>
     <author>Beaver Bloyde</author>
   </project>
@@ -9,7 +9,7 @@
     <language>en_GB</language>
     <spellChecking auto="yes">en_US</spellChecking>
     <lastHandle>
-      <entry key="editor">f78b1c18cc9f0</entry>
+      <entry key="editor">ed67a73d7eb04</entry>
       <entry key="viewer">f78b1c18cc9f0</entry>
       <entry key="novel">e3cd568273a1d</entry>
       <entry key="outline">None</entry>
@@ -28,7 +28,7 @@
       <entry key="i917a91" count="0" color="purple" shape="BLOCK_4">Main</entry>
     </importance>
   </settings>
-  <content items="17" novelWords="17584" notesWords="0" novelChars="100556" notesChars="0">
+  <content items="17" novelWords="17520" notesWords="0" novelChars="100196" notesChars="0">
     <item handle="e3cd568273a1d" parent="None" root="e3cd568273a1d" order="0" type="ROOT" class="NOVEL">
       <meta expanded="yes" />
       <name status="s03ddec" import="i96c4db">Novel</name>
@@ -54,19 +54,19 @@
       <name status="s03ddec" import="i96c4db" active="yes">Chapter 1.3: The Charred Body</name>
     </item>
     <item handle="9d0d0bb96c432" parent="e3cd568273a1d" root="e3cd568273a1d" order="5" type="FILE" class="NOVEL" layout="DOCUMENT">
-      <meta expanded="no" heading="H2" charCount="12480" wordCount="2124" paraCount="58" cursorPos="4381" />
+      <meta expanded="no" heading="H2" charCount="12256" wordCount="2078" paraCount="58" cursorPos="13885" />
       <name status="s03ddec" import="i96c4db" active="yes">Chapter 1.4: Spark into the Flame</name>
     </item>
     <item handle="2096ffad5f12a" parent="e3cd568273a1d" root="e3cd568273a1d" order="6" type="FILE" class="NOVEL" layout="DOCUMENT">
-      <meta expanded="no" heading="H2" charCount="10676" wordCount="1813" paraCount="63" cursorPos="11874" />
+      <meta expanded="no" heading="H2" charCount="10676" wordCount="1813" paraCount="63" cursorPos="11438" />
       <name status="s03ddec" import="i96c4db" active="yes">Chapter 1.5: Prime Suspect</name>
     </item>
     <item handle="f78b1c18cc9f0" parent="e3cd568273a1d" root="e3cd568273a1d" order="7" type="FILE" class="NOVEL" layout="DOCUMENT">
-      <meta expanded="no" heading="H2" charCount="14492" wordCount="2530" paraCount="110" cursorPos="10853" />
+      <meta expanded="no" heading="H2" charCount="14332" wordCount="2505" paraCount="111" cursorPos="3782" />
       <name status="s03ddec" import="i96c4db" active="yes">Chapter 1.6: Bootstrap</name>
     </item>
     <item handle="f20e8c9c1a276" parent="e3cd568273a1d" root="e3cd568273a1d" order="8" type="FILE" class="NOVEL" layout="DOCUMENT">
-      <meta expanded="no" heading="H2" charCount="12198" wordCount="2165" paraCount="89" cursorPos="11953" />
+      <meta expanded="no" heading="H2" charCount="12198" wordCount="2165" paraCount="89" cursorPos="753" />
       <name status="s03ddec" import="i96c4db" active="yes">Chapter 1.7: Fake It Until You Make It</name>
     </item>
     <item handle="046bd7b1eb132" parent="e3cd568273a1d" root="e3cd568273a1d" order="9" type="FILE" class="NOVEL" layout="DOCUMENT">
@@ -74,7 +74,7 @@
       <name status="s03ddec" import="i96c4db" active="yes">Chapter 1.8: Hangover</name>
     </item>
     <item handle="ed67a73d7eb04" parent="e3cd568273a1d" root="e3cd568273a1d" order="10" type="FILE" class="NOVEL" layout="DOCUMENT">
-      <meta expanded="no" heading="H2" charCount="13700" wordCount="2491" paraCount="142" cursorPos="14271" />
+      <meta expanded="no" heading="H2" charCount="13724" wordCount="2498" paraCount="142" cursorPos="8862" />
       <name status="s03ddec" import="i96c4db" active="yes">Chapter 1.9: Outside Variable</name>
     </item>
     <item handle="18e181182e5a3" parent="e3cd568273a1d" root="e3cd568273a1d" order="11" type="FILE" class="NOVEL" layout="DOCUMENT">

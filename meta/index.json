@@ -1,7 +1,7 @@
 {
   "novelWriter.meta": {
     "version": "0x260102f0",
-    "timestamp": "2026-11-29 19:42:33"
+    "timestamp": "2026-12-03 12:47:25"
   },
   "novelWriter.tagsIndex": {},
   "novelWriter.itemIndex": {
@@ -15,7 +15,7 @@
         "meta": {"level": "H2", "title": "Chapter 1.1: Crime in the Future", "line": 1, "tag": "", "counts": [6491, 1110, 35]}
       },
       "document": {
-        "footnotes": ["fzt7s", "fbl9j", "fll77"]
+        "footnotes": ["fll77", "fbl9j", "fzt7s"]
       }
     },
     "8e0179d6fe5e5": {
@@ -47,10 +47,10 @@
     },
     "9d0d0bb96c432": {
       "T0001": {
-        "meta": {"level": "H2", "title": "Chapter 1.4: Spark into the Flame", "line": 1, "tag": "", "counts": [12491, 2125, 58]}
+        "meta": {"level": "H2", "title": "Chapter 1.4: Spark into the Flame", "line": 1, "tag": "", "counts": [12256, 2078, 58]}
       },
       "document": {
-        "footnotes": ["fmzbs", "fdktc", "fdw5v", "fdzq1", "f9vcz", "f6m5z", "fhmlh", "fhj2d", "f7f8c", "f6fc1", "f8ls9"]
+        "footnotes": ["f6fc1", "fhj2d", "fhmlh", "fdw5v", "f8ls9", "fdktc", "fdzq1", "fmzbs", "f6m5z", "f7f8c", "f9vcz"]
       }
     },
     "2096ffad5f12a": {
@@ -58,12 +58,12 @@
         "meta": {"level": "H2", "title": "Chapter 1.5: Prime Suspect", "line": 1, "tag": "", "counts": [10623, 1806, 63]}
       },
       "document": {
-        "footnotes": ["fjhf9", "fr6dv", "fhgc1"]
+        "footnotes": ["fhgc1", "fr6dv", "fjhf9"]
       }
     },
     "f78b1c18cc9f0": {
       "T0001": {
-        "meta": {"level": "H2", "title": "Chapter 1.6: Bootstrap", "line": 1, "tag": "", "counts": [14419, 2519, 109]}
+        "meta": {"level": "H2", "title": "Chapter 1.6: Bootstrap", "line": 1, "tag": "", "counts": [14332, 2505, 111]}
       }
     },
     "f20e8c9c1a276": {
@@ -78,7 +78,7 @@
     },
     "ed67a73d7eb04": {
       "T0001": {
-        "meta": {"level": "H2", "title": "Chapter 1.9: Outside Variable", "line": 1, "tag": "", "counts": [13700, 2491, 142]}
+        "meta": {"level": "H2", "title": "Chapter 1.9: Outside Variable", "line": 1, "tag": "", "counts": [13727, 2499, 142]}
       },
       "document": {
         "footnotes": ["fqp0v"]
