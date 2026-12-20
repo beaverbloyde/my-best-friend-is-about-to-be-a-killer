@@ -2,13 +2,13 @@
   "novelWriter.guiOptions": {
     "GuiDocViewerPanel": {
       "colWidths": {
-        "CHARACTER": [100, 100, 100, 100],
-        "PLOT": [100, 100, 100, 100],
-        "WORLD": [100, 100, 100, 100],
-        "TIMELINE": [100, 100, 100, 100],
-        "OBJECT": [100, 100, 100, 100],
-        "ENTITY": [100, 100, 100, 100],
-        "CUSTOM": [100, 100, 100, 100]
+        "CHARACTER": [100, 100, 100, 100, 100],
+        "PLOT": [100, 100, 100, 100, 100],
+        "WORLD": [100, 100, 100, 100, 100],
+        "TIMELINE": [100, 100, 100, 100, 100],
+        "OBJECT": [100, 100, 100, 100, 100],
+        "ENTITY": [100, 100, 100, 100, 100],
+        "CUSTOM": [100, 100, 100, 100, 100]
       },
       "hideInactive": false
     },
@@ -37,6 +37,21 @@
         true
       ],
       "showNewPage": true
+    },
+    "GuiProjectSearch": {
+      "searchFilters": {
+        "text:includeHeadings": true,
+        "text:includeMeta": true,
+        "text:includeComments": true,
+        "text:includeBody": true,
+        "docs:includeNovel": true,
+        "docs:includeNotes": true,
+        "docs:includeInactive": true,
+        "root:e3cd568273a1d": true,
+        "root:b6e6b51b7f9b5": true,
+        "root:b54217faf5137": true,
+        "root:97c76b4710596": false
+      }
     }
   }
 }
