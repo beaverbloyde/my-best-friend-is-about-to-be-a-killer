@@ -1,8 +1,8 @@
 {
   "novelWriter.meta": {
     "version": "0x260300f0",
-    "timestamp": "2026-12-20 13:37:43",
-    "revision": 234
+    "timestamp": "2026-12-23 09:23:16",
+    "revision": 491
   },
   "novelWriter.tagsIndex": {},
   "novelWriter.itemIndex": {
@@ -27,7 +27,7 @@
         "meta": {"level": "H2", "title": "Chapter 1.1: Crime in the Future", "mod": false, "line": 1, "tag": "", "counts": [6491, 1110, 35]}
       },
       "document": {
-        "footnotes": ["fzt7s", "fll77", "fbl9j"]
+        "footnotes": ["fzt7s", "fbl9j", "fll77"]
       }
     },
     "8e0179d6fe5e5": {
@@ -35,7 +35,7 @@
         "meta": {"level": "H2", "title": "Chapter 1.2: The Man on the News", "mod": false, "line": 1, "tag": "", "counts": [6850, 1146, 34]}
       },
       "document": {
-        "footnotes": ["fd1vc", "frn5j"]
+        "footnotes": ["frn5j", "fd1vc"]
       }
     },
     "1bd7b006c55ac": {
@@ -51,7 +51,7 @@
         "meta": {"level": "H2", "title": "Chapter 1.4: Spark into the Flame", "mod": false, "line": 1, "tag": "", "counts": [12256, 2078, 58]}
       },
       "document": {
-        "footnotes": ["f6m5z", "fdktc", "f9vcz", "fdzq1", "f8ls9", "f6fc1", "f7f8c", "fdw5v", "fhj2d", "fmzbs", "fhmlh"]
+        "footnotes": ["fhmlh", "f7f8c", "fmzbs", "f9vcz", "f6fc1", "f6m5z", "fdw5v", "fdktc", "f8ls9", "fhj2d", "fdzq1"]
       }
     },
     "2096ffad5f12a": {
@@ -59,7 +59,7 @@
         "meta": {"level": "H2", "title": "Chapter 1.5: Prime Suspect", "mod": false, "line": 1, "tag": "", "counts": [10676, 1813, 63]}
       },
       "document": {
-        "footnotes": ["fr6dv", "fhgc1", "fjhf9"]
+        "footnotes": ["fjhf9", "fr6dv", "fhgc1"]
       }
     },
     "f78b1c18cc9f0": {
@@ -95,7 +95,7 @@
     },
     "a3438d4d53766": {
       "T0001": {
-        "meta": {"level": "H2", "title": "Chapter 1.11: Absolved", "mod": false, "line": 1, "tag": "", "counts": [6281, 1090, 50]}
+        "meta": {"level": "H2", "title": "Chapter 1.11: Absolved", "mod": false, "line": 1, "tag": "", "counts": [14599, 2541, 106]}
       }
     }
   }

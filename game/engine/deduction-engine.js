@@ -597,7 +597,7 @@ class DeductionEngine {
                         }
 
                         // Auto-discover cases referenced as targets
-                        if (rule.targetType === 'case' || (!target.endsWith('.nwd') && !target.includes('/'))) {
+                        if (rule.targetType === 'case' || (!target.endsWith('.md') && !target.includes('/'))) {
                             const cleanTarget = target.replace(/^cases\//, '').replace(/\.json$/, '');
                             if (!discoveredCases.has(cleanTarget)) {
                                 const caseFile = target.endsWith('.json') ? target : `cases/${cleanTarget}.json`;
@@ -611,7 +611,7 @@ class DeductionEngine {
 
                         if (req) {
                             this.progressionRules[target] = {
-                                targetType: rule.targetType || (target.endsWith('.nwd') ? 'chapter' : 'case'),
+                                targetType: rule.targetType || (target.endsWith('.md') ? 'chapter' : 'case'),
                                 targetTitle: rule.targetTitle || '',
                                 requires: req
                             };
@@ -1491,7 +1491,7 @@ class DeductionEngine {
             const container = document.getElementById("scene-container");
             if (container) {
                 const req = check.requirement || {};
-                const isChapterReq = req.type === 'chapter' || (req.id && String(req.id).endsWith('.nwd'));
+                const isChapterReq = req.type === 'chapter' || (req.id && String(req.id).endsWith('.md'));
                 let targetUrl = '';
                 if (isChapterReq) {
                     const cleanChapterId = (req.id || '').replace(/^[./]+/, '');
@@ -2852,7 +2852,7 @@ class DeductionEngine {
             }
 
             newlyUnlockedList.forEach(item => {
-                const isChapter = item.targetType === 'chapter' || item.target.endsWith('.nwd');
+                const isChapter = item.targetType === 'chapter' || item.target.endsWith('.md');
                 const card = document.createElement("div");
                 card.className = "victory-unlocked-card";
                 card.style.display = "flex";
@@ -2889,7 +2889,7 @@ class DeductionEngine {
                 if (!req) continue;
                 const reqId = (req.id || "").replace(/^cases\//, '').replace(/\.json$/, '');
                 if (req.type === 'case' && (reqId === cleanCaseId || req.id === currentCaseId)) {
-                    const isChapter = rule.targetType === 'chapter' || target.endsWith('.nwd');
+                    const isChapter = rule.targetType === 'chapter' || target.endsWith('.md');
                     unlockInfo = {
                         target: target,
                         chapter: isChapter ? target : null,

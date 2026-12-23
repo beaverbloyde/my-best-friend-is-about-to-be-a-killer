@@ -59,7 +59,7 @@
                         if (type === 'FILE' && className === 'NOVEL') {
                             this.availableChapters.push({
                                 handle: handle,
-                                path: `content/${handle}.nwd`,
+                                path: `content/${handle}.md`,
                                 title: name
                             });
                         }
@@ -117,7 +117,7 @@
                         const data = await res.json();
                         const rules = data?.rules || [];
                         rules.forEach(r => {
-                            if (r.targetType === 'case' || (r.target && !r.target.endsWith('.nwd') && !r.target.includes('/'))) {
+                            if (r.targetType === 'case' || (r.target && !r.target.endsWith('.md') && !r.target.includes('/'))) {
                                 const clean = r.target.replace(/^[./]+/, '').replace(/^cases\//, '').replace(/\.json$/, '');
                                 candidates.add(`cases/${clean}.json`);
                             }
@@ -260,7 +260,7 @@
                     if (h2Match && h2Match[1]) return h2Match[1].trim();
                 }
             } catch (e) {
-                console.warn("Could not extract title from .nwd:", e);
+                console.warn("Could not extract title from .md:", e);
             }
             return "";
         }

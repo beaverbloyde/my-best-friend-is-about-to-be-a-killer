@@ -49,7 +49,7 @@ def extract_terms():
             continue
         for root, _, files in os.walk(scan_dir):
             for f in files:
-                if f.endswith('.nwd') or f.endswith('.json'):
+                if f.endswith(('.nwd', '.md', '.json')):
                     path = os.path.join(root, f)
                     with open(path, 'r', encoding='utf-8', errors='ignore') as fp:
                         content = fp.read()

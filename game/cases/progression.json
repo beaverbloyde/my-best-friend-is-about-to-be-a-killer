@@ -2,7 +2,7 @@
   "version": "2.0",
   "rules": [
     {
-      "target": "content/8e0179d6fe5e5.nwd",
+      "target": "content/8e0179d6fe5e5.md",
       "targetType": "chapter",
       "targetTitle": "Chapter 1.2: The Man on the News",
       "requires": {
@@ -18,13 +18,13 @@
       "targetTitle": "Case 3: The Man on the News",
       "requires": {
         "type": "chapter",
-        "id": "content/8e0179d6fe5e5.nwd",
+        "id": "content/8e0179d6fe5e5.md",
         "title": "Chapter 1.2: The Man on the News",
         "teaser": "Read Chapter 1.2 in the Novel Reader to unlock this suspect reconstruction investigation."
       }
     },
     {
-      "target": "content/1bd7b006c55ac.nwd",
+      "target": "content/1bd7b006c55ac.md",
       "targetType": "chapter",
       "targetTitle": "Chapter 1.3: The Charred Body",
       "requires": {
@@ -35,7 +35,7 @@
       }
     },
     {
-      "target": "content/27601e10419ce.nwd",
+      "target": "content/27601e10419ce.md",
       "targetType": "chapter",
       "targetTitle": "Chapter 1.1: Crime in the Future",
       "requires": {
@@ -51,18 +51,18 @@
       "targetTitle": "Case 2: The Conferral Ceremony",
       "requires": {
         "type": "chapter",
-        "id": "content/27601e10419ce.nwd",
+        "id": "content/27601e10419ce.md",
         "title": "Chapter 1.1: Crime in the Future",
         "teaser": "Read Chapter 1.1: Crime in the Future in the Novel Reader to unlock."
       }
     },
     {
-      "target": "content/9d0d0bb96c432.nwd",
+      "target": "content/9d0d0bb96c432.md",
       "targetType": "chapter",
       "targetTitle": "Chapter 1.4: Spark into the Flame",
       "requires": {
         "type": "chapter",
-        "id": "content/1bd7b006c55ac.nwd",
+        "id": "content/1bd7b006c55ac.md",
         "title": "Chapter 1.3: The Charred Body",
         "teaser": "Read Chapter 1.3: The Charred Body in the Novel Reader to unlock."
       }
@@ -73,13 +73,13 @@
       "targetTitle": "The Headstone",
       "requires": {
         "type": "chapter",
-        "id": "content/9d0d0bb96c432.nwd",
+        "id": "content/9d0d0bb96c432.md",
         "title": "Chapter 1.4: Spark into the Flame",
         "teaser": "Read Chapter 1.4: Spark into the Flame in the Novel Reader to unlock."
       }
     },
     {
-      "target": "content/2096ffad5f12a.nwd",
+      "target": "content/2096ffad5f12a.md",
       "targetType": "chapter",
       "targetTitle": "Chapter 1.5: Prime Suspect",
       "requires": {
@@ -90,12 +90,12 @@
       }
     },
     {
-      "target": "content/f78b1c18cc9f0.nwd",
+      "target": "content/f78b1c18cc9f0.md",
       "targetType": "chapter",
       "targetTitle": "Chapter 1.6: Bootstrap",
       "requires": {
         "type": "chapter",
-        "id": "content/2096ffad5f12a.nwd",
+        "id": "content/2096ffad5f12a.md",
         "title": "Chapter 1.5: Prime Suspect",
         "teaser": "Read Chapter 1.5: Prime Suspect in the Novel Reader to unlock."
       }
@@ -106,13 +106,13 @@
       "targetTitle": "CASE 5: THE \"WRITTEN\" SUMMARY",
       "requires": {
         "type": "chapter",
-        "id": "content/f78b1c18cc9f0.nwd",
+        "id": "content/f78b1c18cc9f0.md",
         "title": "Chapter 1.6: Bootstrap",
         "teaser": "Read Chapter 1.6: Bootstrap in the Novel Reader to unlock."
       }
     },
     {
-      "target": "content/f20e8c9c1a276.nwd",
+      "target": "content/f20e8c9c1a276.md",
       "targetType": "chapter",
       "targetTitle": "Chapter 1.7: Fake It Until You Make It",
       "requires": {
@@ -128,24 +128,24 @@
       "targetTitle": "CASE 6: ON THE RIGHT TRACK",
       "requires": {
         "type": "chapter",
-        "id": "content/046bd7b1eb132.nwd",
+        "id": "content/046bd7b1eb132.md",
         "title": "Chapter 1.8: Hangover",
         "teaser": "Read Chapter 1.8: Hangover to unlock Case 6: On The Right Track."
       }
     },
     {
-      "target": "content/046bd7b1eb132.nwd",
+      "target": "content/046bd7b1eb132.md",
       "targetType": "chapter",
       "targetTitle": "Chapter 1.8: Hangover",
       "requires": {
         "type": "chapter",
-        "id": "content/f20e8c9c1a276.nwd",
+        "id": "content/f20e8c9c1a276.md",
         "title": "Chapter 1.7: Fake It Until You Make It",
         "teaser": "Read Chapter 1.7: Fake It Until You Make It in the Novel Reader to unlock."
       }
     },
     {
-      "target": "content/ed67a73d7eb04.nwd",
+      "target": "content/ed67a73d7eb04.md",
       "targetType": "chapter",
       "targetTitle": "Chapter 1.9: Outside Variable",
       "requires": {
@@ -154,38 +154,70 @@
         "title": "CASE 6: ON THE RIGHT TRACK",
         "teaser": "Solve CASE 6: ON THE RIGHT TRACK to unlock."
       }
+    },
+    {
+      "target": "content/18e181182e5a3.md",
+      "targetType": "chapter",
+      "targetTitle": "Chapter 1.10: Gray Lie",
+      "requires": {
+        "type": "chapter",
+        "id": "content/ed67a73d7eb04.md",
+        "title": "Chapter 1.9: Outside Variable",
+        "teaser": "Read Chapter 1.9: Outside Variable in the Novel Reader to unlock."
+      }
+    },
+    {
+      "target": "content/a3438d4d53766.md",
+      "targetType": "chapter",
+      "targetTitle": "Chapter 1.11: Absolved",
+      "requires": {
+        "type": "chapter",
+        "id": "content/18e181182e5a3.md",
+        "title": "Chapter 1.10: Gray Lie",
+        "teaser": "Read Chapter 1.10: Gray Lie in the Novel Reader to unlock."
+      }
     }
   ],
   "customNodes": [
     {
-      "id": "content/9d0d0bb96c432.nwd",
+      "id": "content/9d0d0bb96c432.md",
       "type": "chapter",
       "title": "Chapter 1.4: Spark into the Flame"
     },
     {
-      "id": "content/2096ffad5f12a.nwd",
+      "id": "content/2096ffad5f12a.md",
       "type": "chapter",
       "title": "Chapter 1.5: Prime Suspect"
     },
     {
-      "id": "content/f78b1c18cc9f0.nwd",
+      "id": "content/f78b1c18cc9f0.md",
       "type": "chapter",
       "title": "Chapter 1.6: Bootstrap"
     },
     {
-      "id": "content/f20e8c9c1a276.nwd",
+      "id": "content/f20e8c9c1a276.md",
       "type": "chapter",
       "title": "Chapter 1.7: Fake It Until You Make It"
     },
     {
-      "id": "content/046bd7b1eb132.nwd",
+      "id": "content/046bd7b1eb132.md",
       "type": "chapter",
       "title": "Chapter 1.8: Hangover"
     },
     {
-      "id": "content/ed67a73d7eb04.nwd",
+      "id": "content/ed67a73d7eb04.md",
       "type": "chapter",
       "title": "Chapter 1.9: Outside Variable"
+    },
+    {
+      "id": "content/18e181182e5a3.md",
+      "type": "chapter",
+      "title": "Chapter 1.10: Gray Lie"
+    },
+    {
+      "id": "content/a3438d4d53766.md",
+      "type": "chapter",
+      "title": "Chapter 1.11: Absolved"
     }
   ]
 }

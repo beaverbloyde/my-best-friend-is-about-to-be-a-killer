@@ -72,11 +72,11 @@
                 let toId = null;
 
                 if (r.requires && r.requires.id) {
-                    const isChap = r.requires.type === 'chapter' || r.requires.id.endsWith('.nwd');
+                    const isChap = r.requires.type === 'chapter' || r.requires.id.endsWith('.md');
                     fromId = ensureNode(r.requires.id, isChap ? 'chapter' : 'case', r.requires.title);
                 }
                 if (r.target) {
-                    const isChap = r.targetType === 'chapter' || r.target.endsWith('.nwd');
+                    const isChap = r.targetType === 'chapter' || r.target.endsWith('.md');
                     toId = ensureNode(r.target, isChap ? 'chapter' : 'case', r.targetTitle);
                 }
 
@@ -702,7 +702,7 @@
                 const opt = select.selectedOptions[0];
                 id = select.value;
                 title = opt.dataset.title || id;
-                type = opt.dataset.type || (id.endsWith(".nwd") ? "chapter" : "case");
+                type = opt.dataset.type || (id.endsWith(".md") ? "chapter" : "case");
             }
 
             const cleanId = id.replace(/^cases\//, '').replace(/\.json$/, '');
@@ -1054,7 +1054,7 @@
                 if (!groupedMap.has(normKey)) {
                     groupedMap.set(normKey, {
                         target: target,
-                        targetType: rule.targetType || (target.endsWith('.nwd') ? 'chapter' : 'case'),
+                        targetType: rule.targetType || (target.endsWith('.md') ? 'chapter' : 'case'),
                         targetTitle: rule.targetTitle || target,
                         requires: []
                     });

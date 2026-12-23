@@ -6,7 +6,7 @@
     'use strict';
 
     const DEFAULT_RULES = {
-        'content/27601e10419ce.nwd': {
+        'content/27601e10419ce.md': {
             targetType: 'chapter',
             targetTitle: 'Chapter 1.1: Crime in the Future',
             requires: {
@@ -22,13 +22,13 @@
             targetTitle: 'Case 2: The Conferral Ceremony',
             requires: {
                 type: 'chapter',
-                id: 'content/27601e10419ce.nwd',
+                id: 'content/27601e10419ce.md',
                 title: 'Chapter 1.1: Crime in the Future',
-                url: 'index.html?file=content%2F27601e10419ce.nwd',
+                url: 'index.html?file=content%2F27601e10419ce.md',
                 teaser: 'Read Chapter 1.1 in the Novel Reader to unlock this conferral ceremony investigation.'
             }
         },
-        'content/8e0179d6fe5e5.nwd': {
+        'content/8e0179d6fe5e5.md': {
             targetType: 'chapter',
             targetTitle: 'Chapter 1.2: The Man on the News',
             requires: {
@@ -44,13 +44,13 @@
             targetTitle: 'Case 3: The Man on the News',
             requires: {
                 type: 'chapter',
-                id: 'content/8e0179d6fe5e5.nwd',
+                id: 'content/8e0179d6fe5e5.md',
                 title: 'Chapter 1.2: The Man on the News',
-                url: 'index.html?file=content%2F8e0179d6fe5e5.nwd',
+                url: 'index.html?file=content%2F8e0179d6fe5e5.md',
                 teaser: 'Read Chapter 1.2 in the Novel Reader to unlock this suspect reconstruction investigation.'
             }
         },
-        'content/1bd7b006c55ac.nwd': {
+        'content/1bd7b006c55ac.md': {
             targetType: 'chapter',
             targetTitle: 'Chapter 1.3: The Charred Body',
             requires: {
@@ -61,14 +61,14 @@
                 teaser: 'Solve Case 3: The Man on the News to unlock Chapter 1.3.'
             }
         },
-        'content/9d0d0bb96c432.nwd': {
+        'content/9d0d0bb96c432.md': {
             targetType: 'chapter',
             targetTitle: 'Chapter 1.4: Prime Suspect',
             requires: {
                 type: 'chapter',
-                id: 'content/1bd7b006c55ac.nwd',
+                id: 'content/1bd7b006c55ac.md',
                 title: 'Chapter 1.3: The Charred Body',
-                url: 'index.html?file=content%2F1bd7b006c55ac.nwd',
+                url: 'index.html?file=content%2F1bd7b006c55ac.md',
                 teaser: 'Read Chapter 1.3 in the Novel Reader to unlock Chapter 1.4.'
             }
         }
@@ -85,13 +85,18 @@
 
     function checkSingleRequirement(req) {
         if (!req || !req.id) return true;
-        if (req.type === 'chapter' || (req.id && req.id.endsWith('.nwd'))) {
+        if (req.type === 'chapter' || (req.id && req.id.endsWith('.md'))) {
             const reqPath = req.id.replace(/^[./]+/, '');
             const rawReqPath = reqPath.replace(/^content\//, '');
+            const legacyPath = reqPath.replace(/\.md$/, '.nwd');
+            const legacyRaw = rawReqPath.replace(/\.md$/, '.nwd');
             return localStorage.getItem(`chapter_read_${req.id}`) === 'true' ||
                    localStorage.getItem(`chapter_read_${reqPath}`) === 'true' ||
                    localStorage.getItem(`chapter_read_${rawReqPath}`) === 'true' ||
-                   localStorage.getItem(`chapter_read_content/${rawReqPath}`) === 'true';
+                   localStorage.getItem(`chapter_read_content/${rawReqPath}`) === 'true' ||
+                   localStorage.getItem(`chapter_read_${legacyPath}`) === 'true' ||
+                   localStorage.getItem(`chapter_read_${legacyRaw}`) === 'true' ||
+                   localStorage.getItem(`chapter_read_content/${legacyRaw}`) === 'true';
         } else {
             const reqCaseId = (req.id || "").replace(/^[./]+/, '').replace(/^cases\//, '').replace(/\.json$/, '');
             return localStorage.getItem(`case_solved_${reqCaseId}`) === 'true' ||
@@ -175,7 +180,7 @@
             reqList.forEach(req => {
                 const ruleObj = {
                     target: target,
-                    targetType: rule.targetType || (target.endsWith('.nwd') ? 'chapter' : 'case'),
+                    targetType: rule.targetType || (target.endsWith('.md') ? 'chapter' : 'case'),
                     targetTitle: rule.targetTitle || '',
                     requires: req
                 };
@@ -184,7 +189,7 @@
                 // Backward compatibility dictionary
                 progressionRules[target] = ruleObj;
                 progressionRules[normKey] = ruleObj;
-                if (!target.endsWith('.nwd')) {
+                if (!target.endsWith('.md')) {
                     progressionRules[`cases/${normKey}.json`] = ruleObj;
                 }
             });
@@ -344,7 +349,7 @@
                 visitedTargets.add(normTarget);
                 const firstRule = rules[0] || {};
                 const target = firstRule.target || normTarget;
-                const isChapter = firstRule.targetType === 'chapter' || target.endsWith('.nwd');
+                const isChapter = firstRule.targetType === 'chapter' || target.endsWith('.md');
                 const isNowUnlocked = isChapter ? this.isChapterUnlocked(target) : this.isCaseUnlocked(target).unlocked;
 
                 if (isNowUnlocked) {

@@ -277,7 +277,7 @@
 
     // Dynamic Chapter & Case Gating & Progression System
     const DEFAULT_PROGRESSION_RULES = (typeof LogosProgression !== "undefined" && LogosProgression.getRules) ? LogosProgression.getRules() : {
-        'content/27601e10419ce.nwd': {
+        'content/27601e10419ce.md': {
             targetType: 'chapter',
             targetTitle: 'Chapter 1.1: Crime in the Future',
             requires: {
@@ -293,13 +293,13 @@
             targetTitle: 'Case 2: The Conferral Ceremony',
             requires: {
                 type: 'chapter',
-                id: 'content/27601e10419ce.nwd',
+                id: 'content/27601e10419ce.md',
                 title: 'Chapter 1.1: Crime in the Future',
-                url: 'index.html?file=content%2F27601e10419ce.nwd',
+                url: 'index.html?file=content%2F27601e10419ce.md',
                 teaser: 'Read Chapter 1.1 in the Novel Reader to unlock this conferral ceremony investigation.'
             }
         },
-        'content/8e0179d6fe5e5.nwd': {
+        'content/8e0179d6fe5e5.md': {
             targetType: 'chapter',
             targetTitle: 'Chapter 1.2: The Man on the News',
             requires: {
@@ -315,13 +315,13 @@
             targetTitle: 'Case 3: The Man on the News',
             requires: {
                 type: 'chapter',
-                id: 'content/8e0179d6fe5e5.nwd',
+                id: 'content/8e0179d6fe5e5.md',
                 title: 'Chapter 1.2: The Man on the News',
-                url: 'index.html?file=content%2F8e0179d6fe5e5.nwd',
+                url: 'index.html?file=content%2F8e0179d6fe5e5.md',
                 teaser: 'Read Chapter 1.2 in the Novel Reader to unlock this suspect reconstruction investigation.'
             }
         },
-        'content/1bd7b006c55ac.nwd': {
+        'content/1bd7b006c55ac.md': {
             targetType: 'chapter',
             targetTitle: 'Chapter 1.3: The Charred Body',
             requires: {
@@ -332,14 +332,14 @@
                 teaser: 'Solve Case 3: The Man on the News to unlock Chapter 1.3.'
             }
         },
-        'content/9d0d0bb96c432.nwd': {
+        'content/9d0d0bb96c432.md': {
             targetType: 'chapter',
             targetTitle: 'Chapter 1.4: Prime Suspect',
             requires: {
                 type: 'chapter',
-                id: 'content/1bd7b006c55ac.nwd',
+                id: 'content/1bd7b006c55ac.md',
                 title: 'Chapter 1.3: The Charred Body',
-                url: 'index.html?file=content%2F1bd7b006c55ac.nwd',
+                url: 'index.html?file=content%2F1bd7b006c55ac.md',
                 teaser: 'Read Chapter 1.3 in the Novel Reader to unlock Chapter 1.4.'
             }
         }
@@ -396,7 +396,7 @@
 
                         if (req) {
                             const ruleObj = {
-                                targetType: rule.targetType || (target.endsWith('.nwd') ? 'chapter' : 'case'),
+                                targetType: rule.targetType || (target.endsWith('.md') ? 'chapter' : 'case'),
                                 targetTitle: rule.targetTitle || '',
                                 requires: req
                             };
@@ -436,13 +436,18 @@
         if (!rule || !rule.requires) return true;
 
         const req = rule.requires;
-        if (req.type === 'chapter' || (req.id && req.id.endsWith('.nwd'))) {
+        if (req.type === 'chapter' || (req.id && req.id.endsWith('.md'))) {
             const reqPath = req.id.replace(/^[./]+/, '');
             const rawReqPath = reqPath.replace(/^content\//, '');
+            const legacyPath = reqPath.replace(/\.md$/, '.nwd');
+            const legacyRaw = rawReqPath.replace(/\.md$/, '.nwd');
             return localStorage.getItem(`chapter_read_${req.id}`) === 'true' ||
                    localStorage.getItem(`chapter_read_${reqPath}`) === 'true' ||
                    localStorage.getItem(`chapter_read_${rawReqPath}`) === 'true' ||
-                   localStorage.getItem(`chapter_read_content/${rawReqPath}`) === 'true';
+                   localStorage.getItem(`chapter_read_content/${rawReqPath}`) === 'true' ||
+                   localStorage.getItem(`chapter_read_${legacyPath}`) === 'true' ||
+                   localStorage.getItem(`chapter_read_${legacyRaw}`) === 'true' ||
+                   localStorage.getItem(`chapter_read_content/${legacyRaw}`) === 'true';
         }
         const reqCaseId = (req.id || "").replace(/^[./]+/, '').replace(/^cases\//, '').replace(/\.json$/, '');
         return localStorage.getItem(`case_solved_${reqCaseId}`) === 'true' ||
@@ -513,7 +518,7 @@
     }
 
     function markChapterAsRead(path) {
-        if (!path || !path.endsWith('.nwd')) return;
+        if (!path || !path.endsWith('.md')) return;
         if (!isChapterUnlocked(path)) return;
         autoCollectAllChapterKeywords(path);
         const cleanPath = path.replace(/^[./]+/, '');
@@ -539,7 +544,7 @@
                 const cleanReqId = reqId.replace(/^content\//, '');
 
                 if (req.type === 'chapter' && (req.id === path || reqId === cleanPath || cleanReqId === rawPath)) {
-                    const isCase = rule.targetType === 'case' || (!target.endsWith('.nwd') && !target.includes('/'));
+                    const isCase = rule.targetType === 'case' || (!target.endsWith('.md') && !target.includes('/'));
                     const cleanTarget = target.replace(/^[./]+/, '').replace(/^cases\//, '').replace(/\.json$/, '');
 
                     if (!newlyUnlocked.some(u => u.target === target || (cleanTarget && u.target === cleanTarget))) {
@@ -1700,7 +1705,7 @@
                     .filter(item => item.type === 'FILE' && !isTrash(item.handle))
                     .map(item => ({
                         hash: item.handle,
-                        path: `content/${item.handle}.nwd`,
+                        path: `content/${item.handle}.md`,
                         class: item.class,
                         layout: item.layout,
                         title: item.name,
@@ -1904,13 +1909,13 @@
             let pathParam = rawParam;
             try { pathParam = decodeURIComponent(rawParam); } catch (e) {}
             const clean = pathParam.replace(/^[./]+/, '');
-            const rawHash = clean.replace(/^content\//, '').replace(/\.nwd$/, '');
+            const rawHash = clean.replace(/^content\//, '').replace(/\.(nwd|md)$/, '');
             const match = docList.find(item => 
                 item.path === pathParam || 
                 item.path === clean || 
                 item.path === `content/${clean}` || 
                 item.hash === rawHash ||
-                item.path === `content/${rawHash}.nwd`
+                item.path === `content/${rawHash}.md`
             );
             if (match) {
                 loadDocument(match.path);
@@ -1919,7 +1924,8 @@
         }
 
         // Try loading from bookmark first if no explicit URL file param is set
-        const savedPath = localStorage.getItem('chronos_bookmark_path');
+        const savedRaw = localStorage.getItem('chronos_bookmark_path');
+        const savedPath = savedRaw ? savedRaw.replace(/\.nwd$/, '.md') : null;
         if (savedPath && docList.some(item => item.path === savedPath)) {
             navigateToDocument(savedPath);
         } else if (docList.length > 0) {
@@ -2297,12 +2303,26 @@
         const lines = rawText.split('\n');
         let html = '';
         let isTitlePage = false;
+        let inFrontmatter = false;
         
         lines.forEach(line => {
             const trimmed = line.trim();
             if (!trimmed) return;
 
-            // 1. Metadata Block
+            // 1. Metadata Block (novelWriter 26.3+ TOML frontmatter, legacy %%~ headers)
+            if (trimmed === '+++') {
+                inFrontmatter = !inFrontmatter;
+                return;
+            }
+            if (inFrontmatter) {
+                if (/^name\s*=/.test(trimmed)) {
+                    const docName = trimmed.replace(/^name\s*=\s*/, '').replace(/^"|"$/g, '').trim().toLowerCase();
+                    if (docName.includes('title page')) {
+                        isTitlePage = true;
+                    }
+                }
+                return;
+            }
             if (trimmed.startsWith('%%~')) {
                 if (trimmed.startsWith('%%~name:')) {
                     const docName = trimmed.substring(8).trim().toLowerCase();

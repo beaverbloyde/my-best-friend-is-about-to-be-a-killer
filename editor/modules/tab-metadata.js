@@ -46,7 +46,7 @@
                         outgoingUnlocks.push({
                             target: r.target,
                             normTarget: normTarget,
-                            targetType: r.targetType || (r.target.endsWith('.nwd') ? 'chapter' : 'case'),
+                            targetType: r.targetType || (r.target.endsWith('.md') ? 'chapter' : 'case'),
                             targetTitle: r.targetTitle || r.target
                         });
                     }

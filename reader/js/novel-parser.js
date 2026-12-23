@@ -1,6 +1,6 @@
 /**
  * LOGOS-3 NOVELWRITER MARKUP PARSER
- * Headless parser for NovelWriter files (.nwd), bracket metadata, speech quotes, inline tags & footnotes.
+ * Headless parser for NovelWriter files (.md), bracket metadata, speech quotes, inline tags & footnotes.
  */
 (function (global) {
     'use strict';
@@ -90,12 +90,26 @@
             const lines = rawText.split('\n');
             let html = '';
             let isTitlePage = false;
+            let inFrontmatter = false;
 
             lines.forEach(line => {
                 const trimmed = line.trim();
                 if (!trimmed) return;
 
-                // 1. Metadata Block
+                // 1. Metadata Block (novelWriter 26.3+ TOML frontmatter, legacy %%~ headers)
+                if (trimmed === '+++') {
+                    inFrontmatter = !inFrontmatter;
+                    return;
+                }
+                if (inFrontmatter) {
+                    if (/^name\s*=/.test(trimmed)) {
+                        const docName = trimmed.replace(/^name\s*=\s*/, '').replace(/^"|"$/g, '').trim().toLowerCase();
+                        if (docName.includes('title page')) {
+                            isTitlePage = true;
+                        }
+                    }
+                    return;
+                }
                 if (trimmed.startsWith('%%~')) {
                     if (trimmed.startsWith('%%~name:')) {
                         const docName = trimmed.substring(8).trim().toLowerCase();
