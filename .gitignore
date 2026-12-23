@@ -6,6 +6,7 @@ Thumbs.db
 nwProject.lock
 .vscode/
 .idea/
+.hermes/
 
 # Internal AI Development Guides, Drafts & Spoilers (Not for Deployment)
 Guides/
